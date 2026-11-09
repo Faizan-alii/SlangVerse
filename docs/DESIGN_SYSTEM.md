@@ -61,6 +61,8 @@ Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. Desktop layouts swi
 
 ## Motion
 
+The full motion system (tokens, intro timeline, scroll choreography) is in [ANIMATION_SYSTEM.md](ANIMATION_SYSTEM.md). The table below is the Phase 01 summary.
+
 | Pattern | Spec |
 |---|---|
 | Page transition | opacity + 14px y, 0.3s, ease `[0.22, 1, 0.36, 1]` |

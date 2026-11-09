@@ -2,7 +2,6 @@ import { UserRound } from "lucide-react";
 import { PageHeader } from "../../components/layout/PageHeader";
 import { Reveal } from "../../components/common/Reveal";
 import { Badge } from "../../components/ui/Badge";
-import { SITE } from "../../data/siteContent";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 const concepts = [
@@ -40,7 +39,7 @@ export default function AboutPage() {
       <PageHeader
         surface="lavender"
         title="About"
-        description={`SlangVerse is a ${SITE.course} semester project: a slang translator whose recognition layer is built from finite automata and regular expressions.`}
+        description="SlangVerse is a slang translator whose recognition layer is built from finite automata and regular expressions."
       />
 
       <div className="container-page mt-16 space-y-20">
@@ -51,7 +50,7 @@ export default function AboutPage() {
               Internet slang changes faster than any dictionary. Parents, teachers and anyone outside the group chat get left behind. SlangVerse gives them a translator that explains itself.
             </p>
             <p>
-              It's also a teaching tool. Recognising a word is exactly what a finite automaton does, so the project turns abstract TOA ideas, like states, transitions and accepting paths, into something you can see and play with.
+              It's also a teaching tool. Recognising a word is exactly what a finite automaton does, so SlangVerse turns automata ideas, like states, transitions and accepting paths, into something you can see and play with.
             </p>
           </div>
         </Reveal>
@@ -59,7 +58,7 @@ export default function AboutPage() {
         <section aria-labelledby="concepts-title">
           <Reveal>
             <h2 id="concepts-title" className="text-4xl font-bold sm:text-5xl">
-              TOA concepts used
+              The automata behind it
             </h2>
           </Reveal>
           <dl className="mt-8 grid gap-4 md:grid-cols-2">
@@ -110,9 +109,6 @@ export default function AboutPage() {
             <h2 id="team-title" className="text-4xl font-bold sm:text-5xl">
               The team
             </h2>
-            <p className="mt-3 text-muted">
-              {SITE.team} · {SITE.institution} · Supervised by {SITE.instructor}
-            </p>
           </Reveal>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {team.map((member, i) => (
@@ -122,7 +118,7 @@ export default function AboutPage() {
                 </span>
                 <div>
                   <p className="font-display text-lg font-bold">[{member}]</p>
-                  <p className="text-sm text-muted">[Role] · [Roll number]</p>
+                  <p className="text-sm text-muted">[Role]</p>
                 </div>
               </Reveal>
             ))}

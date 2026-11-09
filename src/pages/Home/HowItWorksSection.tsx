@@ -1,7 +1,10 @@
+import { motion } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 import { BookOpenCheck, Keyboard, ScanSearch } from "lucide-react";
 import { SectionHeading } from "../../components/ui/SectionHeading";
 import { Reveal } from "../../components/common/Reveal";
+import { ScrollReveal } from "../../components/animations/ScrollReveal";
+import { fadeUp, iconPop } from "../../animations/variants";
 
 interface Step {
   title: string;
@@ -21,22 +24,23 @@ export function HowItWorksSection() {
       <Reveal>
         <SectionHeading id="how-title" index="03 — How it works" title="Three steps. Zero confusion." />
       </Reveal>
-      <ol className="mt-10 grid gap-4 md:grid-cols-3">
+      {/* Steps arrive in reading order; each icon tile pops just after its card lands. */}
+      <ScrollReveal as="ol" gap={0.14} amount={0.3} className="mt-10 grid gap-4 md:grid-cols-3">
         {steps.map((step, i) => (
-          <Reveal as="li" key={step.title} delay={i * 0.08} className="relative rounded-card border-2 border-ink bg-white p-6 sm:p-7">
+          <motion.li key={step.title} variants={fadeUp} className="relative rounded-card border-2 border-ink bg-white p-6 sm:p-7">
             <div className="flex items-center justify-between">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-lavender">
+              <motion.span variants={iconPop} className="flex size-12 items-center justify-center rounded-2xl bg-lavender">
                 <step.icon className="size-6 text-violet-deep" aria-hidden />
-              </span>
+              </motion.span>
               <span className="font-poster text-5xl leading-none text-ink/15" aria-hidden>
                 0{i + 1}
               </span>
             </div>
             <h3 className="mt-8 text-2xl font-bold">{step.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
-          </Reveal>
+          </motion.li>
         ))}
-      </ol>
+      </ScrollReveal>
     </section>
   );
 }

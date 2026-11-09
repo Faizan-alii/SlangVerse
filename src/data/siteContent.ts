@@ -47,9 +47,4 @@ export const toaConcepts: ToaConcept[] = [
 export const SITE = {
   name: "SlangVerse",
   tagline: "Decode the Internet Language.",
-  course: "Theory of Automata",
-  /** Placeholders — replace with real details before submission. */
-  institution: "[University Name]",
-  team: "[Team Name]",
-  instructor: "[Instructor Name]",
 } as const;

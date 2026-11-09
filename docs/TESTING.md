@@ -50,3 +50,7 @@ Visual review by screenshot: Home (all sections) at 1440; every inner page at 14
 - No automated unit or e2e test suite yet. `utils/` functions are pure and ready for Vitest in Phase 02.
 - No screen-reader pass. Semantics (labels, `aria-live`, `aria-pressed`, skip link) were reviewed in code only.
 - Only Chromium was tested; Firefox and Safari were not.
+
+## Phase 02
+
+An automated suite now exists: `npm test` (Vitest + Testing Library, 61 tests). See [PHASE_02.md](PHASE_02.md#testing) for the full list, results and 100k-entry performance figures.

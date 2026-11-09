@@ -6,11 +6,23 @@ import { Logo } from "../common/Logo";
 import { ButtonLink } from "../ui/Button";
 import { navItems } from "../../data/siteContent";
 import { cn } from "../../utils/cn";
+import { useIntro } from "../animations/introContext";
+import { ease } from "../../animations/transitions";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { played, phase } = useIntro();
+  // During the intro the navbar waits: links appear as the hero reveals,
+  // and the logo shows only once the intro's flying logo has landed on it.
+  const chromeHidden = played && phase === "intro";
+  const logoHidden = played && (phase === "intro" || phase === "reveal");
+  const chromeIn = (delay: number) => ({
+    initial: false as const,
+    animate: chromeHidden ? { opacity: 0, y: -8 } : { opacity: 1, y: 0 },
+    transition: { duration: 0.5, delay: chromeHidden ? 0 : delay, ease: ease.out },
+  });
 
   // Close the mobile menu whenever the route changes.
   useEffect(() => setOpen(false), [pathname]);
@@ -42,12 +54,20 @@ export function Navbar() {
     >
       <nav aria-label="Main" className="container-page flex h-[72px] items-center justify-between gap-4">
         <Link to="/" aria-label="SlangVerse home" className="rounded-lg">
-          <Logo />
+          <motion.span
+            data-intro-target="logo"
+            className="inline-flex"
+            initial={false}
+            animate={{ opacity: logoHidden ? 0 : 1 }}
+            transition={{ duration: 0 }}
+          >
+            <Logo />
+          </motion.span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <li key={item.to}>
+          {navItems.map((item, i) => (
+            <motion.li key={item.to} {...chromeIn(0.25 + i * 0.05)}>
               <NavLink
                 to={item.to}
                 end={item.to === "/"}
@@ -71,18 +91,19 @@ export function Navbar() {
                   </>
                 )}
               </NavLink>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
           {/* Wrapper controls visibility: the button's own `inline-flex` would override `hidden`. */}
-          <div className="hidden sm:block">
+          <motion.div className="hidden sm:block" {...chromeIn(0.55)}>
             <ButtonLink to="/translator" variant="primary" size="sm" icon={<ArrowRight className="size-4" aria-hidden />}>
               Try Translator
             </ButtonLink>
-          </div>
-          <button
+          </motion.div>
+          <motion.button
+            {...chromeIn(0.4)}
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink lg:hidden"
             aria-expanded={open}
@@ -91,7 +112,7 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-          </button>
+          </motion.button>
         </div>
       </nav>
 
@@ -103,7 +124,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: ease.out }}
           >
             <ul className="container-page flex flex-col pt-4 pb-10">
               {navItems.map((item, i) => (

@@ -1,29 +1,43 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "../../utils/cn";
+import { SlangBubble } from "../../components/common/SlangBubble";
+import { useIntro } from "../../components/animations/introContext";
+import { ease } from "../../animations/transitions";
+import { heroSlabs } from "./heroSlabs";
 
 /**
  * A staggered stack of mint / violet / coral "message" slabs, each a slang → meaning pair.
  * Decorative (the same content exists as real text elsewhere), so it's hidden from assistive tech.
+ *
+ * Two entrances:
+ *  - after the cinematic intro: slabs sit at their final angle and only fade in, because the
+ *    intro's flying bubbles have just landed exactly on their bubbles;
+ *  - otherwise: slabs rise and rotate into place.
  */
-const slabs = [
-  { term: "Rizz", meaning: "charm", surface: "bg-mint", rotate: -4, offset: "sm:mr-[14%]" },
-  { term: "Sus", meaning: "suspicious", surface: "bg-violet", rotate: 3, offset: "ml-[8%] sm:ml-[18%]" },
-  { term: "Delulu", meaning: "delusional, hopefully", surface: "bg-coral", rotate: -2, offset: "sm:mr-[6%] sm:ml-[4%]" },
-] as const;
-
 export function HeroVisual() {
+  const { played, phase } = useIntro();
+  const reduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  // Gentle parallax: the stack drifts up a little slower than the page as the hero scrolls away.
+  const drift = useTransform(scrollY, [0, 700], [0, -48]);
+  const landed = phase === "land" || phase === "done";
+
   return (
-    <div aria-hidden className="relative mx-auto flex w-full max-w-[520px] flex-col gap-3 select-none sm:gap-0">
-      {slabs.map((slab, i) => (
+    <motion.div
+      aria-hidden
+      style={reduceMotion ? undefined : { y: drift }}
+      className="relative mx-auto flex w-full max-w-[520px] flex-col gap-3 select-none sm:gap-0"
+    >
+      {heroSlabs.map((slab, i) => (
         <motion.div
-          key={slab.term}
+          key={slab.id}
           className={cn("relative", slab.offset, i > 0 && "sm:-mt-3")}
           style={{ zIndex: i + 1 }}
-          initial={{ opacity: 0, y: 36, rotate: 0 }}
-          animate={{ opacity: 1, y: 0, rotate: slab.rotate }}
-          transition={{ delay: 0.3 + i * 0.14, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ rotate: 0, y: -6, transition: { duration: 0.25 } }}
+          initial={played ? { opacity: 0, y: 0, rotate: slab.rotate } : { opacity: 0, y: 36, rotate: 0 }}
+          animate={played ? { opacity: landed ? 1 : 0, y: 0, rotate: slab.rotate } : { opacity: 1, y: 0, rotate: slab.rotate }}
+          transition={played ? { duration: 0.35, ease: ease.out } : { delay: 0.3 + i * 0.14, duration: 0.8, ease: ease.out }}
+          whileHover={{ rotate: 0, y: -6, transition: { duration: 0.25, ease: ease.out } }}
         >
           <div className={cn(slab.surface, "rounded-[1.75rem] border-2 border-ink p-4 shadow-sticker sm:p-5")}>
             <div className="flex items-center justify-between">
@@ -35,10 +49,7 @@ export function HeroVisual() {
               </span>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="relative rounded-[1.1rem] bg-white px-4 pt-2 pb-1">
-                <span className="font-poster text-5xl leading-none tracking-wide sm:text-6xl">{slab.term}</span>
-                <span className="absolute -bottom-1.5 left-5 size-3.5 rotate-45 bg-white" />
-              </span>
+              <SlangBubble term={slab.term} introTarget={slab.id} />
               <span className="flex items-center gap-2 font-display text-xl leading-tight font-bold sm:text-2xl">
                 <ArrowRight className="size-5 shrink-0" strokeWidth={2.75} />
                 {slab.meaning}
@@ -47,6 +58,6 @@ export function HeroVisual() {
           </div>
         </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }

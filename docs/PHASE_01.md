@@ -48,6 +48,16 @@ No class-merging or utility libraries; `cn()` is a 3-line helper.
 - **Contrast:** added `violet-deep`, `mint-deep` and `coral-deep` text tones and darkened muted gray to `#6B6B75`, because the brand violet, coral and `#85858F` fall below WCAG AA for small text on the light background.
 - **Routing:** a single `BrowserRouter` with a layout route. Pages are imported eagerly; the bundle is 146 KB gzipped, so code-splitting isn't needed yet.
 
+## Addendum: homepage animation enhancement
+
+After the base UI, the homepage got a motion layer with no visual changes:
+- a one-time cinematic intro (about 3.4 s) whose logo and slang bubbles land on the real navbar logo and hero bubbles;
+- masked headline reveals;
+- staggered scroll reveals for every home section and the footer;
+- light hero parallax.
+
+It plays on every full load or reload of Home, never on in-app navigation back to Home, is skippable by any input, and respects reduced motion. The hero's mint block behind "Everything." was replaced with a drawn violet underline. Architecture, timeline and test results are in [ANIMATION_SYSTEM.md](ANIMATION_SYSTEM.md).
+
 ## Known limitations
 
 - No translation, DFA, regex or quiz-scoring engine (by design).

@@ -1,0 +1,21 @@
+{
+  "category": "friendship",
+  "entries": [
+    {"term":"ride or die","meaning":"A fiercely loyal friend or partner.","pos":"noun","examples":["She's my ride or die."],"also":["dating"]},
+    {"term":"day one","meaning":"A friend who's been there from the start.","pos":"noun","examples":["He's a day one, known him since kindergarten."],"alt":["day ones"]},
+    {"term":"homie","meaning":"A close friend.","pos":"noun","examples":["That's my homie."],"alt":["homeboy","homegirl"]},
+    {"term":"gc","meaning":"Group chat.","pos":"abbreviation","stands_for":"group chat","examples":["Check the gc."],"also":["abbreviations"]},
+    {"term":"group chat","meaning":"A chat thread with several friends, often the source of all drama.","pos":"noun","examples":["The group chat is going crazy."],"formality":"neutral"},
+    {"term":"frenemy","meaning":"Someone who acts like a friend but is really a rival.","pos":"noun","examples":["She's more of a frenemy."]},
+    {"term":"bromance","meaning":"A close, affectionate friendship between men.","pos":"noun","examples":["Their bromance is adorable."]},
+    {"term":"girl's girl","meaning":"A woman who supports other women.","pos":"noun","examples":["She's such a girl's girl, always hyping us up."],"alt":["girls girl"]},
+    {"term":"hype man","meaning":"A friend who boosts your confidence.","pos":"noun","examples":["He's my hype man."],"also":["music-hip-hop"]},
+    {"term":"bffl","meaning":"Best friends for life.","pos":"acronym","stands_for":"best friends for life","examples":["bffl ❤️"],"status":"dated"},
+    {"term":"sis","meaning":"Friendly term for a woman or friend, like 'sister'.","pos":"noun","examples":["Sis, you need to hear this."],"also":["aave"],"tone":["affectionate"]},
+    {"term":"friend group","meaning":"Your regular circle of friends.","pos":"noun","examples":["My friend group is chaotic."],"formality":"neutral"},
+    {"term":"mom friend","meaning":"The responsible friend who looks after everyone.","pos":"noun","examples":["She's the mom friend, always has plasters."]},
+    {"term":"plus one","meaning":"A guest you bring along.","pos":"noun","examples":["Can I bring a plus one?"],"formality":"neutral"},
+    {"term":"squad goals","meaning":"An admired friend group dynamic.","pos":"noun","examples":["Matching costumes? Squad goals."],"status":"dated"},
+    {"term":"goals","meaning":"Something admired and aspired to.","pos":"noun","examples":["Their kitchen is goals."]}
+  ]
+}

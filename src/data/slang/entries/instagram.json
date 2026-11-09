@@ -1,0 +1,18 @@
+{
+  "category": "instagram",
+  "entries": [
+    {"term":"insta","meaning":"Short for Instagram.","pos":"abbreviation","stands_for":"Instagram","examples":["Follow me on Insta."]},
+    {"term":"the gram","meaning":"Instagram ('do it for the gram' means do it for a photo).","pos":"noun","examples":["Pics or it didn't happen, do it for the gram."],"alt":["for the gram"]},
+    {"term":"do it for the gram","meaning":"Doing something mainly to post it on Instagram.","pos":"phrase","examples":["We hiked 4 hours, did it for the gram."]},
+    {"term":"rinsta","meaning":"Your 'real' public Instagram, as opposed to a finsta.","pos":"noun","examples":["My rinsta is all sunsets, my finsta is chaos."]},
+    {"term":"reels","meaning":"Instagram's short-video format.","pos":"noun","examples":["I watched reels for an hour."],"alt":["reel"]},
+    {"term":"grid","meaning":"The tiled layout of posts on your Instagram profile.","pos":"noun","examples":["That photo doesn't fit my grid."]},
+    {"term":"story highlights","meaning":"Stories saved permanently on a profile.","pos":"noun","examples":["Check my Paris highlights."],"alt":["highlights"]},
+    {"term":"swipe up","meaning":"Instagram's old story link feature; still means 'follow this link'.","pos":"phrase","examples":["Swipe up for the discount."],"status":"dated"},
+    {"term":"plandid","meaning":"A planned photo made to look candid.","pos":"noun","examples":["That 'random' laugh pic is a plandid."]},
+    {"term":"photo cred","meaning":"Credit to whoever took the photo.","pos":"phrase","examples":["Photo cred: my sister."],"alt":["pc","📸"]},
+    {"term":"collab post","meaning":"A post shared on two accounts at once.","pos":"noun","examples":["We made it a collab post."]},
+    {"term":"carousel","meaning":"A post with several swipeable photos.","pos":"noun","examples":["Swipe through the carousel."]},
+    {"term":"sliding into dms","meaning":"Messaging someone privately, usually to flirt.","pos":"phrase","examples":["He slid into my DMs with a meme."],"alt":["slide into dms","slid into my dms"],"also":["dating"]}
+  ]
+}

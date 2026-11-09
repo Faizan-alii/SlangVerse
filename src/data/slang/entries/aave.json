@@ -1,0 +1,32 @@
+{
+  "category": "aave",
+  "entries": [
+    {"term":"finna","meaning":"Going to; about to.","pos":"adverb","examples":["I'm finna go to the store."],"alt":["fixing to","fitna"],"origin":"AAVE, from Southern US 'fixing to'.","usage":"Grammatical future marker in AAVE."},
+    {"term":"ion","meaning":"I don't.","pos":"phrase","examples":["Ion even know what to say."],"origin":"AAVE contraction of 'I don't'."},
+    {"term":"ight","meaning":"Alright.","pos":"interjection","examples":["Ight, see you later."],"alt":["aight","iight"]},
+    {"term":"chile","meaning":"'Child'; an exclamation of disbelief or exasperation.","pos":"interjection","examples":["Chile, I don't have time for this."],"alt":["chileee"]},
+    {"term":"woke","meaning":"Originally: aware of racial injustice. Now also used, often negatively, for progressive views.","pos":"adjective","examples":["Stay woke."],"origin":"AAVE; documented from the 1930s, revived around 2014.","usage":"Meaning varies sharply by speaker and political context."},
+    {"term":"stay woke","meaning":"Stay aware of social injustice.","pos":"phrase","examples":["Read the news and stay woke."]},
+    {"term":"on my mama","meaning":"I swear (on my mother).","pos":"phrase","examples":["On my mama, I didn't do it."],"alt":["on mama"]},
+    {"term":"boutta","meaning":"About to.","pos":"adverb","examples":["I'm boutta leave."],"alt":["bout to","bouta"]},
+    {"term":"tryna","meaning":"Trying to / want to.","pos":"verb","examples":["You tryna get food?"],"alt":["trynna"]},
+    {"term":"ain't","meaning":"Am not / is not / have not.","pos":"verb","examples":["I ain't going."],"formality":"informal","usage":"Long-standing in many English dialects, including AAVE."},
+    {"term":"yas","meaning":"Enthusiastic 'yes'.","pos":"interjection","examples":["Yas queen!"],"alt":["yass","yaaas"],"origin":"Ballroom and Black LGBTQ+ culture."},
+    {"term":"read","meaning":"To insult someone cleverly by pointing out their flaws.","pos":"verb","examples":["She read him for filth."],"origin":"Ballroom culture."},
+    {"term":"for filth","meaning":"Thoroughly, intensely (as in 'read for filth').","pos":"phrase","examples":["She dragged him for filth."]},
+    {"term":"snatched my wig","meaning":"Amazed me completely.","pos":"phrase","examples":["That performance snatched my wig."],"alt":["wig snatched"]},
+    {"term":"wig","meaning":"Exclamation of being amazed ('my wig flew off').","pos":"interjection","examples":["That high note? Wig."]},
+    {"term":"gagged","meaning":"Shocked or amazed.","pos":"adjective","examples":["I was gagged when she walked in."],"origin":"Ballroom culture."},
+    {"term":"kiki","meaning":"A fun gossip session or gathering.","pos":"noun","examples":["We're having a kiki tonight."],"origin":"Ballroom culture."},
+    {"term":"realness","meaning":"Authenticity; fitting a look convincingly.","pos":"noun","examples":["Executive realness."],"origin":"Ballroom culture."},
+    {"term":"the shade of it all","meaning":"Reacting to blatant disrespect.","pos":"phrase","examples":["She didn't invite me? The shade of it all."]},
+    {"term":"pull up","meaning":"To arrive or come over.","pos":"verb","examples":["Pull up to the party."]},
+    {"term":"hella","meaning":"Very; a lot.","pos":"adverb","examples":["That's hella expensive."],"region":["United States"],"also":["gen-z"],"origin":"Associated with Northern California."},
+    {"term":"hundo p","meaning":"One hundred percent; definitely.","pos":"phrase","examples":["I'm hundo p coming."],"alt":["hunnid","100"],"also":["gen-z"]},
+    {"term":"on everything","meaning":"I swear on everything.","pos":"phrase","examples":["On everything, I'll be there."]},
+    {"term":"stay","meaning":"Habitually or always ('she stay winning').","pos":"verb","examples":["He stay late to class."],"usage":"AAVE habitual marker."},
+    {"term":"been","meaning":"Stressed 'been': for a long time ('I been knew').","pos":"verb","examples":["I BEEN told you that."],"usage":"AAVE remote-past marker."},
+    {"term":"talm bout","meaning":"Talking about.","pos":"phrase","examples":["What you talm bout?"],"alt":["talmbout"]},
+    {"term":"whole time","meaning":"All along (surprise at a hidden truth).","pos":"phrase","examples":["He was dating her the whole time?"]}
+  ]
+}

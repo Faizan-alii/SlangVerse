@@ -28,11 +28,15 @@ interface LogoProps {
   inverted?: boolean;
 }
 
+/** Shared with the cinematic intro, which renders a pixel-identical copy of the logo. */
+export const LOGO_ROOT_CLASS = "inline-flex items-center gap-2";
+export const WORDMARK_CLASS = "font-display text-xl font-bold tracking-tight";
+
 export function Logo({ className, inverted = false }: LogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
+    <span className={cn(LOGO_ROOT_CLASS, className)}>
       <LogoMark />
-      <span className={cn("font-display text-xl font-bold tracking-tight", inverted ? "text-paper" : "text-ink")}>
+      <span className={cn(WORDMARK_CLASS, inverted ? "text-paper" : "text-ink")}>
         slangverse<span className="text-coral">.</span>
       </span>
     </span>

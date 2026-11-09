@@ -1,0 +1,19 @@
+{
+  "category": "discord",
+  "entries": [
+    {"term":"server","meaning":"A Discord community with its own channels.","pos":"noun","examples":["Join our server!"]},
+    {"term":"vc","meaning":"Voice chat or voice channel.","pos":"abbreviation","stands_for":"voice chat","examples":["Hop in VC?"],"also":["gaming"]},
+    {"term":"hop on","meaning":"Join a game or call.","pos":"phrase","examples":["Hop on, we need a fifth."],"also":["gaming"]},
+    {"term":"mod","meaning":"Moderator; someone who enforces community rules.","pos":"noun","examples":["Ask a mod to pin it."],"senses":[{"meaning":"A modification to a game made by players.","context":"gaming","partOfSpeech":"noun","examples":["This mod adds new maps."]}]},
+    {"term":"discord mod","meaning":"A Discord moderator, stereotyped online as power-hungry.","pos":"noun","examples":["He banned me for one emoji, typical Discord mod."],"also":["memes"],"tone":["humorous"]},
+    {"term":"@everyone","meaning":"A ping that notifies every server member.","pos":"noun","examples":["Please don't use @everyone for memes."],"id":"at-everyone"},
+    {"term":"nitro","meaning":"Discord's paid subscription.","pos":"noun","examples":["Free Nitro links are always scams."]},
+    {"term":"boost","meaning":"To support a Discord server with Nitro perks.","pos":"verb","examples":["Thanks for boosting the server!"]},
+    {"term":"role","meaning":"A Discord title giving permissions or a colour.","pos":"noun","examples":["Pick a role in #roles."]},
+    {"term":"slow mode","meaning":"A channel setting limiting how often members can send messages.","pos":"noun","examples":["Chat's on slow mode."],"also":["twitch"]},
+    {"term":"pfp","meaning":"Profile picture.","pos":"acronym","stands_for":"profile picture","examples":["Cute pfp!"],"also":["abbreviations","social-media"]},
+    {"term":"banner","meaning":"The image across the top of a profile.","pos":"noun","examples":["Matching pfp and banner."]},
+    {"term":"e-girl","meaning":"A young woman with an online-focused style (bold makeup, alt fashion), often a gamer or streamer.","pos":"noun","examples":["Her e-girl makeup has the little heart."],"also":["tiktok"],"alt":["egirl","e-boy"]},
+    {"term":"discord kitten","meaning":"Jokey term for someone (often a girl) who gets Nitro or attention from others in a server.","pos":"noun","examples":["She's the server's Discord kitten."],"also":["memes"],"usage":"Often mocking or sexualised."}
+  ]
+}

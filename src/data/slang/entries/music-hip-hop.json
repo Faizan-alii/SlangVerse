@@ -1,0 +1,31 @@
+{
+  "category": "music-hip-hop",
+  "entries": [
+    {"term":"bars","meaning":"Clever or skilful rap lyrics; also any witty line.","pos":"noun","examples":["That verse was pure bars."]},
+    {"term":"spit","meaning":"To rap.","pos":"verb","examples":["He can really spit."]},
+    {"term":"diss track","meaning":"A song insulting another artist.","pos":"noun","examples":["Kendrick dropped a diss track."]},
+    {"term":"beef","meaning":"A feud or conflict.","pos":"noun","examples":["Those two rappers have beef."]},
+    {"term":"feat","meaning":"Featuring; a guest artist on a song.","pos":"abbreviation","stands_for":"featuring","examples":["The track has a feat from Burna Boy."],"alt":["ft.","feat."]},
+    {"term":"hook","meaning":"The catchy, repeated part of a song.","pos":"noun","examples":["The hook is stuck in my head."],"formality":"neutral"},
+    {"term":"flow","meaning":"The rhythm and delivery of a rapper.","pos":"noun","examples":["His flow on that track is crazy."]},
+    {"term":"certified banger","meaning":"A song widely agreed to be great.","pos":"noun","examples":["This song is a certified banger."]},
+    {"term":"earworm","meaning":"A song that gets stuck in your head.","pos":"noun","examples":["That jingle is such an earworm."],"formality":"neutral"},
+    {"term":"drill","meaning":"A dark, aggressive rap style from Chicago, later UK and Brooklyn drill.","pos":"noun","examples":["UK drill has its own slang."],"also":["british"],"formality":"neutral"},
+    {"term":"trap","meaning":"A hip-hop style with heavy 808 bass and hi-hats; originally from Atlanta.","pos":"noun","examples":["Trap beats dominate the charts."],"formality":"neutral"},
+    {"term":"mixtape","meaning":"A free or informal collection of songs by an artist.","pos":"noun","examples":["His first mixtape went viral."]},
+    {"term":"verse","meaning":"A rapper's section of a song.","pos":"noun","examples":["Her verse stole the show."],"formality":"neutral"},
+    {"term":"skrrt","meaning":"Sound of tyres screeching; used to leave quickly or for emphasis.","pos":"interjection","examples":["Skrrt, I'm out."],"alt":["skrt"]},
+    {"term":"swag","meaning":"Cool style and confidence.","pos":"noun","examples":["He walks in with so much swag."],"status":"dated"},
+    {"term":"bling","meaning":"Flashy jewellery.","pos":"noun","examples":["Look at all that bling."],"alt":["bling-bling","ice"],"status":"dated"},
+    {"term":"iced out","meaning":"Covered in diamonds or expensive jewellery.","pos":"adjective","examples":["His watch is iced out."]},
+    {"term":"plug","meaning":"A connection who can get you something (originally drugs).","pos":"noun","examples":["She's my plug for concert tickets."]},
+    {"term":"the come up","meaning":"Rising to success.","pos":"noun","examples":["This is my come up year."],"alt":["come up"]},
+    {"term":"stay winning","meaning":"Keep succeeding.","pos":"phrase","examples":["New job and a new car, stay winning."]},
+    {"term":"real one","meaning":"A loyal, genuine person.","pos":"noun","examples":["You're a real one for helping me move."]},
+    {"term":"on sight","meaning":"Immediately (often a joking threat).","pos":"phrase","examples":["If I see him, it's on sight."]},
+    {"term":"album of the year","meaning":"Praise: the best album (often 'AOTY').","pos":"noun","examples":["This is AOTY for me."],"alt":["aoty"]},
+    {"term":"fan cam","meaning":"A fan-edited video of a celebrity, often spammed in replies.","pos":"noun","examples":["Someone replied with a fan cam."],"alt":["fancam"],"also":["twitter-x"]},
+    {"term":"bias","meaning":"Your favourite member of a K-pop group.","pos":"noun","examples":["My bias is Jungkook."],"alt":["ult bias"]},
+    {"term":"comeback","meaning":"A K-pop group's new release.","pos":"noun","examples":["Their comeback is next month."]}
+  ]
+}

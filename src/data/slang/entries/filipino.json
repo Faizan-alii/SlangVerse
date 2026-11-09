@@ -1,0 +1,30 @@
+{
+  "category": "filipino",
+  "entries": [
+    {"term":"sana all","meaning":"'I wish everyone had that'; envious-but-playful reaction to someone's luck.","pos":"phrase","examples":["Your boyfriend brought you flowers? Sana all."],"region":["Philippines"],"alt":["sanaol","sana ol"]},
+    {"term":"lodi","meaning":"Idol; someone you admire (reversed 'idol').","pos":"noun","examples":["Lodi talaga si Pacquiao."],"region":["Philippines"]},
+    {"term":"petmalu","meaning":"Awesome; amazing (reversed 'malupit').","pos":"adjective","examples":["Petmalu ang galing mo!"],"region":["Philippines"],"alt":["lodi petmalu"],"status":"dated"},
+    {"term":"werpa","meaning":"Power; encouragement (reversed 'power').","pos":"interjection","examples":["Werpa, kaya mo 'yan!"],"region":["Philippines"],"status":"dated"},
+    {"term":"charot","meaning":"Just kidding.","pos":"interjection","examples":["I'm the prettiest here. Charot!"],"region":["Philippines"],"alt":["char","chos"]},
+    {"term":"beshie","meaning":"Best friend.","pos":"noun","examples":["Beshie, samahan mo ako."],"region":["Philippines"],"alt":["besh","bes"],"also":["friendship"]},
+    {"term":"jowa","meaning":"Romantic partner.","pos":"noun","examples":["May jowa ka na ba?"],"region":["Philippines"],"also":["dating"]},
+    {"term":"marites","meaning":"A gossip; someone always sharing the latest chismis.","pos":"noun","examples":["Don't tell her, she's the marites of the street."],"region":["Philippines"],"origin":"From 'Mare, ano'ng latest?' (friend, what's the latest?)."},
+    {"term":"chismis","meaning":"Gossip.","pos":"noun","examples":["What's the chismis?"],"region":["Philippines"],"alt":["tsismis"]},
+    {"term":"awit","meaning":"Expression of disappointment or sympathy ('aw').","pos":"interjection","examples":["Bagsak ako sa exam. Awit."],"region":["Philippines"],"alt":["awitized"]},
+    {"term":"edi wow","meaning":"Sarcastic 'so what?' to someone bragging.","pos":"phrase","examples":["You have a new phone? Edi wow."],"region":["Philippines"],"tone":["sarcastic"]},
+    {"term":"eme","meaning":"Filler word for something made up or not serious.","pos":"interjection","examples":["Busy daw siya, eme."],"region":["Philippines"]},
+    {"term":"ganern","meaning":"'Like that'; playful agreement.","pos":"interjection","examples":["Ganern, tama ka."],"region":["Philippines"]},
+    {"term":"nakakaloka","meaning":"Crazy-making; unbelievable.","pos":"adjective","examples":["Nakakaloka ang traffic!"],"region":["Philippines"],"alt":["kaloka"]},
+    {"term":"lods","meaning":"Short for lodi; 'idol', used like 'bro'.","pos":"noun","examples":["Salamat lods!"],"region":["Philippines"]},
+    {"term":"pa-fall","meaning":"Someone who acts flirty to make others fall for them without commitment.","pos":"noun","examples":["Ingat ka, pa-fall yan."],"region":["Philippines"],"also":["dating"]},
+    {"term":"hugot","meaning":"Emotional, heartfelt line, often about heartbreak.","pos":"noun","examples":["His caption is pure hugot."],"region":["Philippines"]},
+    {"term":"kilig","meaning":"The giddy, butterflies feeling from romance.","pos":"noun","examples":["Kinilig ako sa message niya!"],"region":["Philippines"],"also":["dating"]},
+    {"term":"lowbat","meaning":"Tired; low on energy (from 'low battery').","pos":"adjective","examples":["Lowbat na ako, uwi na tayo."],"region":["Philippines"]},
+    {"term":"naol","meaning":"Short for 'sana all'.","pos":"phrase","examples":["Naol may jowa."],"region":["Philippines"]},
+    {"term":"bhie","meaning":"Short for 'baby'; casual term for a friend or partner.","pos":"noun","examples":["Bhie, tara kain."],"region":["Philippines"],"alt":["bhe"]},
+    {"term":"shookt","meaning":"Shocked.","pos":"adjective","examples":["Shookt ako sa balita!"],"region":["Philippines"]},
+    {"term":"mamshie","meaning":"Playful 'mom'/'sis' term for a female friend.","pos":"noun","examples":["Ang ganda mo mamshie!"],"region":["Philippines"],"alt":["mumshie"]},
+    {"term":"oa","meaning":"Over-acting; overreacting.","pos":"acronym","stands_for":"over-acting","examples":["Ang OA mo naman."],"region":["Philippines"]},
+    {"term":"konyo","meaning":"Taglish-speaking, posh-sounding upper-class style.","pos":"adjective","examples":["'Let's make tusok-tusok the fishball' is so konyo."],"region":["Philippines"],"alt":["conyo"]}
+  ]
+}

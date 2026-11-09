@@ -3,10 +3,12 @@ import { SectionHeading } from "../../components/ui/SectionHeading";
 import { ButtonLink } from "../../components/ui/Button";
 import { TranslatorPanel } from "../../components/translator/TranslatorPanel";
 import { Reveal } from "../../components/common/Reveal";
+import { ScrollReveal } from "../../components/animations/ScrollReveal";
 
 export function TranslatorPreviewSection() {
+  // overflow-x-clip: the result panel waits 28px to the right before sliding in; keep that off-page.
   return (
-    <section aria-labelledby="preview-title" className="container-page py-16 lg:py-24">
+    <section aria-labelledby="preview-title" className="container-page overflow-x-clip py-16 lg:py-24">
       <Reveal>
         <SectionHeading
           id="preview-title"
@@ -20,9 +22,10 @@ export function TranslatorPreviewSection() {
           }
         />
       </Reveal>
-      <Reveal delay={0.1} className="mt-10">
+      {/* Input panel rises, its sample chips follow one by one, the result panel slides in beside it. */}
+      <ScrollReveal className="mt-10" gap={0.15} delay={0.05}>
         <TranslatorPanel variant="compact" />
-      </Reveal>
+      </ScrollReveal>
     </section>
   );
 }

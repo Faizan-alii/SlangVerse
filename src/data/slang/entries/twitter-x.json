@@ -1,0 +1,24 @@
+{
+  "category": "twitter-x",
+  "entries": [
+    {"term":"tweet","meaning":"A post on Twitter/X.","pos":"noun","examples":["Did you see his tweet?"],"formality":"neutral","alt":["post"]},
+    {"term":"retweet","meaning":"To share someone's tweet to your followers.","pos":"verb","examples":["Retweet if you agree."],"alt":["rt"]},
+    {"term":"quote tweet","meaning":"Sharing a tweet with your own comment on top.","pos":"noun","examples":["The quote tweets are brutal."],"alt":["qrt","qt"]},
+    {"term":"thread","meaning":"A chain of connected tweets.","pos":"noun","examples":["A thread 🧵 on what happened."],"alt":["🧵"]},
+    {"term":"main character of the day","meaning":"The person everyone on the site is dunking on today.","pos":"phrase","examples":["That bad hot take made him the main character of the day."]},
+    {"term":"dunk","meaning":"To mock someone's post publicly.","pos":"verb","examples":["Everyone dunked on his tweet."]},
+    {"term":"hot take","meaning":"A deliberately provocative opinion.","pos":"noun","examples":["Hot take: cereal is soup."]},
+    {"term":"lukewarm take","meaning":"An opinion that isn't actually controversial.","pos":"noun","examples":["Pizza is good? That's a lukewarm take."],"tone":["humorous"]},
+    {"term":"twitter beef","meaning":"A public feud on Twitter/X.","pos":"noun","examples":["The rappers' Twitter beef got messy."]},
+    {"term":"blue bird app","meaning":"Nickname for Twitter, from its old logo.","pos":"noun","examples":["Over on the blue bird app..."],"alt":["bird app"]},
+    {"term":"the timeline","meaning":"Your feed of tweets; 'the TL'.","pos":"noun","examples":["The TL is wild today."],"alt":["tl"]},
+    {"term":"trending","meaning":"A topic many people are posting about right now.","pos":"adjective","examples":["Why is my school trending?"],"formality":"neutral"},
+    {"term":"community note","meaning":"A crowd-written fact-check attached to a post on X.","pos":"noun","examples":["His tweet got a community note."],"alt":["community noted"]},
+    {"term":"stan twitter","meaning":"The community of intense fans on Twitter, known for its own slang.","pos":"noun","examples":["'Mother' came from stan Twitter."]},
+    {"term":"black twitter","meaning":"The influential community of Black users on Twitter, a source of many slang terms and trends.","pos":"noun","examples":["Black Twitter popularised so many phrases."],"also":["aave"]},
+    {"term":"ratio'd","id":"ratiod","meaning":"Having a reply get more likes than your post.","pos":"adjective","examples":["He got ratio'd in minutes."],"alt":["ratioed"]},
+    {"term":"this you?","meaning":"Reply showing someone's past post that contradicts them.","pos":"phrase","examples":["'I never liked that band.' 'This you?' [screenshot]"],"also":["memes"],"alt":["this you"]},
+    {"term":"i'm screaming","meaning":"I find this hilarious.","pos":"phrase","examples":["I'm screaming at this video."],"alt":["im screaming"]},
+    {"term":"big if true","meaning":"That would be important, if it were true; mild skepticism.","pos":"phrase","examples":["'Exams are cancelled.' Big if true."],"also":["memes"]}
+  ]
+}

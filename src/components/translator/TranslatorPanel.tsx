@@ -10,6 +10,7 @@ import { findSample } from "../../utils/slangFilters";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { SlangEntry, TranslationSample } from "../../types/slang";
 import { cn } from "../../utils/cn";
+import { fadeUp, fadeUpSmall, slideIn, stagger } from "../../animations/variants";
 
 type ResultState =
   | { kind: "idle" }
@@ -64,7 +65,7 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {/* Input side */}
-      <form onSubmit={handleSubmit} className="flex flex-col rounded-panel border-2 border-ink bg-white p-5 sm:p-7">
+      <motion.form variants={fadeUp} onSubmit={handleSubmit} className="flex flex-col rounded-panel border-2 border-ink bg-white p-5 sm:p-7">
         <div className="flex items-center justify-between">
           <label htmlFor={inputId} className="font-display text-sm font-bold">
             Slang in
@@ -98,13 +99,16 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
 
         <div className="mt-5">
           <p className="mb-2.5 text-sm text-muted">Try a sample</p>
-          <div className="flex flex-wrap gap-2">
+          {/* Variants only play when a parent drives them (the home-page scroll reveal); elsewhere they're inert. */}
+          <motion.div variants={stagger(0.06, 0.25)} className="flex flex-wrap gap-2">
             {translationSamples.slice(0, isFull ? translationSamples.length : 3).map((sample) => (
-              <Chip key={sample.id} selected={result.kind === "sample" && result.sample.id === sample.id} onClick={() => applyExample(sample)}>
+              <motion.span key={sample.id} variants={fadeUpSmall} className="inline-flex">
+              <Chip selected={result.kind === "sample" && result.sample.id === sample.id} onClick={() => applyExample(sample)}>
                 {sample.input.length > 26 ? `${sample.input.slice(0, 24)}…` : sample.input}
               </Chip>
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
@@ -117,10 +121,11 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
             </Button>
           ) : null}
         </div>
-      </form>
+      </motion.form>
 
       {/* Result side */}
-      <section
+      <motion.section
+        variants={slideIn}
         aria-label="Translation result"
         aria-live="polite"
         className={cn(
@@ -146,7 +151,7 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
             )}
           </motion.div>
         </AnimatePresence>
-      </section>
+      </motion.section>
     </div>
   );
 }

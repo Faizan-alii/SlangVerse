@@ -59,3 +59,9 @@ The UI then switches over in a few places:
 - `slangEntries[].id` stays the stable key that links dictionary entries, DFA accepting states and translations.
 
 Keep `src/automata` free of React so it can be unit-tested on its own and explained in the report.
+
+## Phase 02 additions
+
+- **Dictionary data layer:** `src/data/slang/` holds the types, categories, validation schema, `entries/*.json` and `verification.json`. `src/services/slang/` holds the normaliser, search index, filters and repository. The UI only calls `loadDictionary()` and `queryDictionary()`. See [PHASE_02.md](PHASE_02.md).
+- **Routes:** `/dictionary/:entryId` was added for term details. All routes except `/` are now `React.lazy` chunks, wrapped in `<Suspense>` inside the animated `<main>`. Dictionary JSON loads as separate chunks on first use.
+- The Phase 01 samples in `src/data/mockSlangData.ts` still power the Home "popular slang" cards and the translator samples. They are curated UI content, separate from the dictionary.

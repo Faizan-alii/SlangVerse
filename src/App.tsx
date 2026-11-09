@@ -1,12 +1,16 @@
+import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { RootLayout } from "./components/layout/RootLayout";
 import HomePage from "./pages/Home/HomePage";
-import TranslatorPage from "./pages/Translator/TranslatorPage";
-import DictionaryPage from "./pages/Dictionary/DictionaryPage";
-import DfaLabPage from "./pages/DfaLab/DfaLabPage";
-import QuizPage from "./pages/Quiz/QuizPage";
-import AboutPage from "./pages/About/AboutPage";
-import NotFoundPage from "./pages/NotFound/NotFoundPage";
+
+// Home ships in the main bundle (it's the landing page with the intro); other pages load on demand.
+const TranslatorPage = lazy(() => import("./pages/Translator/TranslatorPage"));
+const DictionaryPage = lazy(() => import("./pages/Dictionary/DictionaryPage"));
+const SlangDetailPage = lazy(() => import("./pages/Dictionary/SlangDetailPage"));
+const DfaLabPage = lazy(() => import("./pages/DfaLab/DfaLabPage"));
+const QuizPage = lazy(() => import("./pages/Quiz/QuizPage"));
+const AboutPage = lazy(() => import("./pages/About/AboutPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFound/NotFoundPage"));
 
 export default function App() {
   return (
@@ -16,6 +20,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="translator" element={<TranslatorPage />} />
           <Route path="dictionary" element={<DictionaryPage />} />
+          <Route path="dictionary/:entryId" element={<SlangDetailPage />} />
           <Route path="dfa-lab" element={<DfaLabPage />} />
           <Route path="quiz" element={<QuizPage />} />
           <Route path="about" element={<AboutPage />} />

@@ -1,0 +1,31 @@
+{
+  "category": "gen-alpha",
+  "entries": [
+    {"term":"skibidi toilet","meaning":"A viral YouTube series of singing toilet heads; a symbol of Gen-Alpha internet humour.","pos":"noun","examples":["My little brother watches Skibidi Toilet all day."],"also":["memes"]},
+    {"term":"ohio rizz","meaning":"Weird or terrible flirting.","pos":"noun","examples":["Asking her out with a riddle? Ohio rizz."]},
+    {"term":"6 7","meaning":"Viral nonsense phrase ('six seven') shouted with a hand-weighing gesture; no fixed meaning.","pos":"phrase","examples":["The whole class yelled '6 7!'"],"alt":["six seven","67"],"id":"six-seven","status":"emerging","origin":"From the 2024 song 'Doot Doot (6 7)' by Skrilla, spread through basketball edits; Dictionary.com Word of the Year 2025."},
+    {"term":"griddy","meaning":"A dance with heel taps and arm swings, popular in sports celebrations.","pos":"noun","examples":["He hit the griddy after scoring."],"also":["gaming"]},
+    {"term":"hawk tuah","meaning":"Viral 2024 catchphrase from a street interview, referring to spitting; became a meme.","pos":"phrase","examples":["Everyone was quoting 'hawk tuah' that summer."],"also":["memes"],"offensiveness":"vulgar","status":"dated","usage":"The original clip is sexual."},
+    {"term":"baby gronk","meaning":"A young football influencer whose name became a meme among kids.","pos":"noun","examples":["Baby Gronk rizzed up Livvy Dunne."],"status":"dated"},
+    {"term":"rizz god","meaning":"Someone with outstanding charm.","pos":"noun","examples":["He's the rizz god of Year 8."]},
+    {"term":"what the sigma","meaning":"Gen-Alpha twist on 'what the heck'.","pos":"phrase","examples":["What the sigma is this homework?"]},
+    {"term":"blud","meaning":"Friend or person; also used to refer to someone mockingly ('blud thinks he's him').","pos":"noun","examples":["Blud really thought he could beat me."],"also":["british"],"alt":["bludclart"],"origin":"From Multicultural London English 'blood' (friend)."},
+    {"term":"he's him","meaning":"He's the best; the one.","pos":"phrase","examples":["Scored three goals? He's him."],"alt":["hes him","she's her"]},
+    {"term":"thinks he's him","meaning":"Acting cocky as if you're the best.","pos":"phrase","examples":["Blud thinks he's him after one win."]},
+    {"term":"mewing streak","meaning":"Counting days of mewing, jokingly protected from being broken.","pos":"noun","examples":["Don't make me laugh, I'm on a mewing streak."]},
+    {"term":"goofy ahh","meaning":"Very silly or ridiculous ('goofy ass').","pos":"adjective","examples":["That's a goofy ahh haircut."],"alt":["goofy ah"],"offensiveness":"mild","usage":"'Ahh' stands in for 'ass' to dodge filters."},
+    {"term":"ahh","meaning":"Spelling of 'ass' used as an intensifier ('scary ahh movie').","pos":"suffix","examples":["Scary ahh basement."],"offensiveness":"mild"},
+    {"term":"low taper fade","meaning":"A haircut that became an absurd viral meme in 2024 ('the low taper fade meme is still massive').","pos":"noun","examples":["Imagine if Ninja got a low taper fade."],"also":["memes"],"status":"dated"},
+    {"term":"lock in","meaning":"To focus completely on a task.","pos":"verb","examples":["Exam tomorrow, time to lock in."],"also":["gen-z"],"alt":["locked in"]},
+    {"term":"tuff","meaning":"Cool or impressive.","pos":"adjective","examples":["That jacket is tuff."],"alt":["tough"]},
+    {"term":"opp","meaning":"An opponent or enemy; anyone against you.","pos":"noun","examples":["Watch out, the opps are here."],"also":["music-hip-hop"],"alt":["opps"],"origin":"From drill and hip-hop slang for rivals."},
+    {"term":"glazing","meaning":"Praising someone excessively.","pos":"verb","examples":["Stop glazing the teacher."],"alt":["glaze","glazer"]},
+    {"term":"ai slop","meaning":"Low-quality content mass-produced with AI.","pos":"noun","examples":["My feed is full of AI slop."],"also":["tech-dev","social-media"],"alt":["slop"]},
+    {"term":"italian brainrot","meaning":"2025 meme of absurd AI-generated creatures with pseudo-Italian names.","pos":"noun","examples":["Tralalero Tralala is Italian brainrot."],"also":["memes"],"status":"emerging"},
+    {"term":"tralalero tralala","meaning":"A shark-in-sneakers character from the Italian brainrot meme.","pos":"noun","examples":["The kids keep singing tralalero tralala."],"status":"emerging"},
+    {"term":"tung tung tung sahur","meaning":"A wooden-figure character from the Italian brainrot meme.","pos":"noun","examples":["Tung tung tung sahur is my favourite brainrot."],"status":"emerging"},
+    {"term":"chopped","meaning":"Ugly or unattractive.","pos":"adjective","examples":["That haircut is chopped."],"status":"emerging","tone":["dismissive"]},
+    {"term":"clock it","meaning":"To notice or call out something.","pos":"verb","examples":["Clock it, he's wearing the same shirt as yesterday."]},
+    {"term":"unc","meaning":"Short for uncle; teasing name for someone acting old.","pos":"noun","examples":["You go to bed at 9? Okay unc."],"alt":["unc status"],"also":["gen-z"]}
+  ]
+}

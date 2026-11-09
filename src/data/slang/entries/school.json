@@ -1,0 +1,23 @@
+{
+  "category": "school",
+  "entries": [
+    {"term":"pull an all-nighter","meaning":"Stay up all night, usually to study.","pos":"phrase","examples":["I pulled an all-nighter for the exam."],"alt":["all-nighter","allnighter"]},
+    {"term":"cram","meaning":"To study intensely right before an exam.","pos":"verb","examples":["I'm cramming for tomorrow."],"formality":"neutral"},
+    {"term":"flunk","meaning":"To fail a test or class.","pos":"verb","examples":["I flunked chemistry."]},
+    {"term":"bomb","meaning":"To do very badly on something (US); 'it went the bomb' means it went great (UK).","pos":"verb","examples":["I bombed the quiz."]},
+    {"term":"skip class","meaning":"To miss a class on purpose.","pos":"phrase","examples":["Let's skip class and get food."],"alt":["cut class","ditch"]},
+    {"term":"bunk","meaning":"To skip school or class.","pos":"verb","examples":["We bunked the last lecture."],"region":["United Kingdom","India","Pakistan"],"also":["south-asian","british"]},
+    {"term":"teacher's pet","meaning":"A student the teacher favours.","pos":"noun","examples":["She's such a teacher's pet."]},
+    {"term":"group project","meaning":"Shared assignment, often joked about as one person doing all the work.","pos":"noun","examples":["Group project means I do everything."],"formality":"neutral"},
+    {"term":"free period","meaning":"A school period with no class scheduled.","pos":"noun","examples":["I have a free period after lunch."],"alt":["free","frees"],"region":["United Kingdom"]},
+    {"term":"senioritis","meaning":"Lack of motivation in the final year of school.","pos":"noun","examples":["Senioritis hit me hard this semester."]},
+    {"term":"freshman fifteen","meaning":"Weight some students supposedly gain in their first college year.","pos":"noun","examples":["Cafeteria pizza every night, hello freshman fifteen."],"region":["United States"]},
+    {"term":"gpa","meaning":"Grade point average.","pos":"acronym","stands_for":"grade point average","examples":["My GPA went up!"],"formality":"neutral"},
+    {"term":"dead week","meaning":"The week before finals, with no new assignments.","pos":"noun","examples":["It's dead week, everyone's in the library."],"region":["United States"]},
+    {"term":"uni","meaning":"University.","pos":"abbreviation","stands_for":"university","examples":["I'm starting uni in September."],"region":["United Kingdom","Australia","South Asia"]},
+    {"term":"pop quiz","meaning":"A surprise test.","pos":"noun","examples":["Pop quiz, everyone!"],"formality":"neutral"},
+    {"term":"study buddy","meaning":"A friend you study with.","pos":"noun","examples":["Want to be study buddies?"]},
+    {"term":"brain dump","meaning":"Writing down everything you know quickly, often before an exam.","pos":"noun","examples":["Do a brain dump before you start the essay."]},
+    {"term":"chatgpt'd","meaning":"Written with AI help, often used as an accusation.","pos":"adjective","examples":["This essay is so ChatGPT'd."],"status":"emerging","also":["tech-dev"]}
+  ]
+}

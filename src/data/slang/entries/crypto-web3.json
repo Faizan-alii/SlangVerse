@@ -1,0 +1,33 @@
+{
+  "category": "crypto-web3",
+  "entries": [
+    {"term":"wen moon","meaning":"'When moon?'; asking when the price will skyrocket.","pos":"phrase","examples":["Wen moon ser?"],"alt":["wen lambo"]},
+    {"term":"ser","meaning":"Playful 'sir', used in crypto chats.","pos":"noun","examples":["Gm ser."]},
+    {"term":"rug pull","meaning":"When creators abandon a project and run off with investors' money.","pos":"noun","examples":["That token was a rug pull."],"alt":["rugged","rug"]},
+    {"term":"diamond hands","meaning":"Holding an investment through big drops.","pos":"noun","examples":["Diamond hands 💎🙌, I'm not selling."],"also":["memes"]},
+    {"term":"paper hands","meaning":"Selling an investment too early out of fear.","pos":"noun","examples":["He sold at the first dip, paper hands."]},
+    {"term":"ape in","meaning":"Invest heavily without much research.","pos":"verb","examples":["I aped into the new coin."],"alt":["aping"]},
+    {"term":"degen","meaning":"A reckless, high-risk trader or gambler (from 'degenerate').","pos":"noun","examples":["Full degen mode, all in."]},
+    {"term":"shill","meaning":"To promote something you have a stake in, often dishonestly.","pos":"verb","examples":["He's shilling his own token."]},
+    {"term":"pump and dump","meaning":"Hyping a coin to raise its price, then selling.","pos":"noun","examples":["That was a pump and dump."]},
+    {"term":"btfd","meaning":"Buy the f***ing dip; buy when prices fall.","pos":"acronym","stands_for":"buy the f***ing dip","examples":["Market's down, BTFD."],"offensiveness":"vulgar","alt":["btd","buy the dip"]},
+    {"term":"lambo","meaning":"A Lamborghini; symbol of crypto riches.","pos":"noun","examples":["Wen lambo?"]},
+    {"term":"nft","meaning":"Non-fungible token; a unique digital asset on a blockchain.","pos":"acronym","stands_for":"non-fungible token","examples":["He spent thousands on an NFT."],"formality":"neutral"},
+    {"term":"gas fees","meaning":"Transaction fees on a blockchain.","pos":"noun","examples":["Gas fees are crazy today."],"alt":["gas"]},
+    {"term":"airdrop","meaning":"Free tokens sent to wallets.","pos":"noun","examples":["I got an airdrop."]},
+    {"term":"shitcoin","meaning":"A low-value or junk cryptocurrency.","pos":"noun","examples":["Don't buy that shitcoin."],"offensiveness":"vulgar"},
+    {"term":"memecoin","meaning":"A coin based on a joke or meme, like Dogecoin.","pos":"noun","examples":["Memecoins are pure speculation."],"also":["memes"]},
+    {"term":"bagholder","meaning":"Someone stuck holding an asset that crashed.","pos":"noun","examples":["I'm a bagholder now."]},
+    {"term":"bull run","meaning":"A period of rising prices.","pos":"noun","examples":["Bull run season."],"alt":["bull market"],"formality":"neutral"},
+    {"term":"bear market","meaning":"A period of falling prices.","pos":"noun","examples":["We're in a bear market."],"formality":"neutral"},
+    {"term":"probably nothing","meaning":"Ironic way to hint something is a big deal.","pos":"phrase","examples":["Big brand just joined Web3. Probably nothing."],"tone":["ironic"]},
+    {"term":"few understand","meaning":"Smug phrase implying only insiders get it.","pos":"phrase","examples":["Bitcoin is freedom. Few understand."],"tone":["ironic"]},
+    {"term":"wallet","meaning":"Software or hardware for storing crypto.","pos":"noun","examples":["Connect your wallet."],"formality":"neutral"},
+    {"term":"seed phrase","meaning":"Secret words that recover a crypto wallet; never share it.","pos":"noun","examples":["Never type your seed phrase into a website."],"formality":"neutral"},
+    {"term":"web3","meaning":"Idea of a decentralised internet built on blockchains.","pos":"noun","examples":["He works in Web3."],"formality":"neutral"},
+    {"term":"fiat","meaning":"Government-issued money like dollars.","pos":"noun","examples":["Cash out to fiat."],"formality":"neutral"},
+    {"term":"ath","meaning":"All-time high price.","pos":"acronym","stands_for":"all-time high","examples":["Bitcoin hit a new ATH."],"also":["abbreviations"]},
+    {"term":"liquidated","meaning":"When a leveraged trade is force-closed due to losses.","pos":"adjective","examples":["I got liquidated overnight."]},
+    {"term":"staking","meaning":"Locking crypto to earn rewards.","pos":"noun","examples":["I'm staking my ETH."],"formality":"neutral"}
+  ]
+}

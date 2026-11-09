@@ -1,21 +1,4 @@
-import type { SlangCategory, SlangEntry } from "../types/slang";
 import type { TranslationSample } from "../types/slang";
-
-export type CategoryFilter = SlangCategory | "All";
-
-/** Case-insensitive search over term, meaning and example, plus an optional category. */
-export function filterSlang(entries: SlangEntry[], query: string, category: CategoryFilter): SlangEntry[] {
-  const q = query.trim().toLowerCase();
-  return entries.filter((entry) => {
-    if (category !== "All" && entry.category !== category) return false;
-    if (!q) return true;
-    return (
-      entry.term.toLowerCase().includes(q) ||
-      entry.meaning.toLowerCase().includes(q) ||
-      entry.example.toLowerCase().includes(q)
-    );
-  });
-}
 
 /** Normalises text so "No cap, that outfit is fire!" and "no cap that outfit is fire" compare equal. */
 export function normalizePhrase(text: string): string {
