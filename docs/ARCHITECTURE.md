@@ -1,0 +1,61 @@
+# Architecture
+
+## Overview
+
+SlangVerse is a client-only single-page app. There is no backend; all data is static TypeScript modules for now.
+
+```text
+main.tsx → App.tsx (routes) → RootLayout (Navbar · animated <main> · Footer) → pages/*
+```
+
+## Layers
+
+| Layer | Folder | Rule |
+|---|---|---|
+| Types | `src/types` | Shared shapes (`SlangEntry`, `TranslationSample`, `QuizQuestion`). No logic. |
+| Data | `src/data` | Static content and sample data. No React. |
+| Logic | `src/utils` | Pure functions (filtering, normalisation, validation). No React, no DOM. |
+| Hooks | `src/hooks` | Small reusable React behaviour (`useCopyToClipboard`, `useDocumentTitle`). |
+| UI primitives | `src/components/ui` | Stateless building blocks with no domain knowledge. |
+| Domain components | `src/components/{cards,translator,navigation,layout,common}` | Composed from primitives; read from data. |
+| Pages | `src/pages/<Page>/` | One folder per route. Page-only sections live next to the page (e.g. `Home/HeroSection.tsx`). |
+
+Components never hold business rules. For example, `DictionaryPage` calls `filterSlang()` and `TranslatorPanel` calls `findSample()`; both are pure and can be unit-tested or swapped out.
+
+## Routing
+
+`react-router` with a layout route:
+
+| Path | Component |
+|---|---|
+| `/` | `pages/Home/HomePage` |
+| `/translator` | `pages/Translator/TranslatorPage` |
+| `/dictionary` | `pages/Dictionary/DictionaryPage` |
+| `/dfa-lab` | `pages/DfaLab/DfaLabPage` |
+| `/quiz` | `pages/Quiz/QuizPage` |
+| `/about` | `pages/About/AboutPage` |
+| `*` | `pages/NotFound/NotFoundPage` |
+
+`RootLayout` uses `useOutlet()` inside `AnimatePresence mode="wait"` so the outgoing page keeps its content while it animates out. When the exit finishes, it scrolls to the top. Nav items come from `data/siteContent.ts`.
+
+Static hosting needs an SPA fallback (every path serves `index.html`). The Vite dev and preview servers already do this.
+
+## Where the automata will go
+
+The future engine should be a separate, framework-free module, for example:
+
+```text
+src/automata/
+  dfa.ts          buildDfa(entries) → { states, alphabet, delta, start, accepting }
+  simulate.ts     run(dfa, input) → Step[]  (state, symbol, next) + accepted
+  regex.ts        variant patterns → canonical slang id
+  translate.ts    tokenize → recognise (DFA + regex) → compose plain English
+```
+
+The UI then switches over in a few places:
+
+- `TranslatorPanel.runPreview` replaces `findSample` with `translate()`; the `ResultState` union already models the result.
+- `DfaLabPage` feeds `simulate()` steps into the existing result, state and transition-history panels. `ExampleDfaDiagram` becomes a generic renderer driven by the DFA object.
+- `slangEntries[].id` stays the stable key that links dictionary entries, DFA accepting states and translations.
+
+Keep `src/automata` free of React so it can be unit-tested on its own and explained in the report.
