@@ -1,24 +1,16 @@
 /**
- * Text normalisation shared by the validator, the search index and future DFA/regex phases.
- * Every comparison in the dictionary goes through these functions, so "No-Cap!", "no cap" and
- * "NO  CAP" are the same term.
+ * Text normalisation for the dictionary search index and validator.
+ *
+ * Since Phase 03 this is a thin layer over the preprocessing engine (src/preprocessing), so the whole
+ * project has ONE tokenizer. The only Phase 02 difference is `foldDiacritics`: dictionary search has
+ * always ignored accents ("café" finds "cafe"), whereas the preprocessing pipeline keeps them.
+ * "No-Cap!", "no cap" and "NO  CAP" are still the same term.
  */
+import { normalizeTokenValues } from "../../preprocessing/core/textTokenizer.ts";
 
-const APOSTROPHES = /[‘’ʼ`´]/g;
-const DIACRITICS = /\p{M}+/gu;
-const NON_WORD = /[^\p{L}\p{N}']+/gu;
-
-/** Lowercase, strip accents, unify apostrophes, turn punctuation into spaces, collapse whitespace. */
+/** Folded, lowercase tokens joined by single spaces; apostrophes inside words are kept ("it's"). */
 export function normalizeText(text: string): string {
-  // Fast path: plain ASCII (almost all slang) needs no Unicode decomposition.
-  const base = /^[\x00-\x7F]*$/.test(text) ? text : text.normalize("NFKD").replace(DIACRITICS, "");
-  return base
-    .replace(APOSTROPHES, "'")
-    .toLowerCase()
-    .replace(NON_WORD, " ")
-    .replace(/(^|\s)'+|'+(?=\s|$)/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizeTokenValues(text, { foldDiacritics: true }).join(" ");
 }
 
 /** Normalised text with spaces and apostrophes removed: "no cap" → "nocap", "it's giving" → "itsgiving". */
@@ -28,13 +20,12 @@ export function compactText(text: string): string {
 
 /** Words of a normalised text. Apostrophes are dropped so "it's" indexes as "its". */
 export function tokenize(text: string): string[] {
-  const normalized = normalizeText(text).replace(/'/g, "");
-  return normalized ? normalized.split(" ") : [];
+  return normalizeTokenValues(text, { foldDiacritics: true }).map((t) => t.replace(/'/g, ""));
 }
 
 /** URL-safe id from a term: "No Cap" → "no-cap", "W/E" → "w-e". */
 export function slugify(text: string): string {
-  return normalizeText(text).replace(/'/g, "").replace(/\s+/g, "-") || "entry";
+  return tokenize(text).join("-") || "entry";
 }
 
 /** Common English words skipped when indexing long definitions, so "a" doesn't match everything. */

@@ -65,3 +65,10 @@ Keep `src/automata` free of React so it can be unit-tested on its own and explai
 - **Dictionary data layer:** `src/data/slang/` holds the types, categories, validation schema, `entries/*.json` and `verification.json`. `src/services/slang/` holds the normaliser, search index, filters and repository. The UI only calls `loadDictionary()` and `queryDictionary()`. See [PHASE_02.md](PHASE_02.md).
 - **Routes:** `/dictionary/:entryId` was added for term details. All routes except `/` are now `React.lazy` chunks, wrapped in `<Suspense>` inside the animated `<main>`. Dictionary JSON loads as separate chunks on first use.
 - The Phase 01 samples in `src/data/mockSlangData.ts` still power the Home "popular slang" cards and the translator samples. They are curated UI content, separate from the dictionary.
+
+## Phase 03 additions
+
+- **`src/preprocessing/`** is the shared text layer: `preprocessText()` for user input, `normalizeDictionaryTerm()` for dictionary terms. It is framework-free (no React imports). Its files use explicit `.ts` import extensions so the Node scripts can load it directly.
+- The dictionary normaliser (`services/slang/slangNormalizer.ts`) and the Phase 01 sample matcher (`utils/slangFilters.ts`) are now thin callers of the preprocessing tokenizer, so the project has one tokenizer. See [PHASE_03.md](PHASE_03.md).
+- The Translator page (`components/translator/TranslatorPanel.tsx`) calls `preprocessText` on submit and renders `components/preprocessing/PreprocessingResult.tsx` on the full page only.
+- Future DFA/regex code: build patterns from `normalizeDictionaryTerm`, feed it `preprocessText(input).tokens`, and use `tokenDetails` / `getTokenSpan` to highlight matches in the original text.

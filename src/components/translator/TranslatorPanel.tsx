@@ -7,6 +7,8 @@ import { PreviewNotice } from "../ui/PreviewNotice";
 import { translationSamples, TRANSLATOR_MAX_CHARS } from "../../data/translatorSamples";
 import { getSlangById } from "../../data/mockSlangData";
 import { findSample } from "../../utils/slangFilters";
+import { preprocessText, type PreprocessingResult as PreprocessingOutput } from "../../preprocessing";
+import { PreprocessingResult } from "../preprocessing/PreprocessingResult";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { SlangEntry, TranslationSample } from "../../types/slang";
 import { cn } from "../../utils/cn";
@@ -26,6 +28,8 @@ interface TranslatorPanelProps {
 export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<ResultState>({ kind: "idle" });
+  // Real output of the Phase 03 preprocessing engine for the last submitted text.
+  const [preprocessing, setPreprocessing] = useState<PreprocessingOutput | null>(null);
   const { status: copyStatus, copy } = useCopyToClipboard();
   const inputId = useId();
   const counterId = useId();
@@ -34,6 +38,7 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
   const isFull = variant === "full";
 
   function runPreview(value: string) {
+    setPreprocessing(preprocessText(value));
     if (!value.trim()) {
       setResult({ kind: "empty" });
       return;
@@ -60,9 +65,10 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
   function clear() {
     setText("");
     setResult({ kind: "idle" });
+    setPreprocessing(null);
   }
 
-  return (
+  const grid = (
     <div className="grid gap-4 lg:grid-cols-2">
       {/* Input side */}
       <motion.form variants={fadeUp} onSubmit={handleSubmit} className="flex flex-col rounded-panel border-2 border-ink bg-white p-5 sm:p-7">
@@ -89,6 +95,7 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
             setText(event.target.value.slice(0, TRANSLATOR_MAX_CHARS));
             // A result only describes the text it was produced from.
             if (result.kind !== "idle") setResult({ kind: "idle" });
+            if (preprocessing) setPreprocessing(null);
           }}
           maxLength={TRANSLATOR_MAX_CHARS}
           aria-describedby={counterId}
@@ -152,6 +159,15 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
           </motion.div>
         </AnimatePresence>
       </motion.section>
+    </div>
+  );
+
+  // The compact home preview is unchanged; the full Translator page adds the preprocessing panel below.
+  if (!isFull) return grid;
+  return (
+    <div className="flex flex-col gap-4">
+      {grid}
+      {preprocessing ? <PreprocessingResult result={preprocessing} /> : null}
     </div>
   );
 }

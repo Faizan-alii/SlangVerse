@@ -176,3 +176,7 @@ Test coverage:
 ## Next phase
 
 Phase 03, DFA recognition: build a DFA (or trie-based DFA) over `normalizedTerm` and alternative spellings, reusing `tokenize`. Its accepting states map to entry ids, and it powers the DFA Lab simulator and the Translator.
+
+## Update (Phase 03)
+
+`services/slang/slangNormalizer.ts` no longer has its own implementation. It calls the Phase 03 preprocessing tokenizer with accent folding enabled, so dictionary search behaves as before. Verified on 4,238 strings with one pathological difference (`a''b`); see [PHASE_03.md](PHASE_03.md#one-tokenizer-for-the-project).

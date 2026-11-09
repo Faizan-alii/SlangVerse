@@ -15,6 +15,7 @@ SlangVerse explains internet slang in plain English: Gen-Z and Gen-Alpha words, 
 ## Features
 
 - **Slang dictionary** (Phase 02): 1,193 hand-written entries in 25 categories, 828 of them corroborated against Wiktionary. Search by word, meaning, abbreviation, spelling or synonym. Category, region and mature-language filters, sorting, pagination, and a detail page per term with multiple meanings, examples, usage notes, content warnings and sources.
+- **Text preprocessing engine** (Phase 03): turns raw input into normalised, tokenized, position-aware text (Unicode, case, whitespace, punctuation, contractions, emoji, exact original character ranges) ready for the upcoming DFA. The Translator page shows its real output. No slang recognition yet.
 - **Cinematic homepage** with scroll reveals (Phase 01 add-on).
 - Translator, DFA Lab and Quiz UIs (engines arrive in later phases).
 
@@ -64,6 +65,7 @@ src/
   components/
     animations/             Cinematic intro, intro state, ScrollReveal
     cards/                  SlangCard, ConceptCard
+    preprocessing/          PreprocessingResult (Translator page panel)
     dictionary/             DictionarySearch, CategoryFilter, DictionaryCard, DictionaryPagination
     common/                 Logo, Reveal (scroll animation)
     layout/                 RootLayout, Footer, PageHeader
@@ -73,6 +75,7 @@ src/
   data/
     slang/                  Dictionary: types, categories, validation schema, entries/*.json, verification.json
                             (plus Phase 01 samples for home, translator and quiz)
+  preprocessing/            Text preprocessing engine (framework-free): scanner, tokenizer, positions, pipeline
   hooks/                    useDictionary, useDebouncedValue, useCopyToClipboard, useDocumentTitle
   pages/                    Home, Translator, Dictionary (+ detail), DfaLab, Quiz, About, NotFound
   services/slang/           Normaliser, search index, filters, repository (data access)
@@ -86,7 +89,7 @@ docs/                       Phase, architecture, design, animation, dictionary a
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
-## Current status: Phase 02 complete
+## Current status: Phase 03 complete
 
 | Area | Status |
 |---|---|
@@ -97,9 +100,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 | DFA Lab | UI shell; input validation works; **no simulation yet** |
 | Quiz | Sample questions with answer reveal; **no scoring yet** |
 | Homepage motion | One-time cinematic intro that hands off into the real hero, plus scroll reveals ([docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md)) |
-| DFA engine, regex matching, history | Not started (Phase 03+) |
+| Text preprocessing | **Done**: tokens, normalised text and exact positions ([docs/PHASE_03.md](docs/PHASE_03.md)) |
+| DFA engine, regex matching, history | Not started (Phase 04+) |
 
-Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
+Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · [docs/PHASE_03.md](docs/PHASE_03.md) · [How preprocessing works](docs/TEXT_PREPROCESSING.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
 
 ## Team
 

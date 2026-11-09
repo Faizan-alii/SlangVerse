@@ -54,3 +54,7 @@ Visual review by screenshot: Home (all sections) at 1440; every inner page at 14
 ## Phase 02
 
 An automated suite now exists: `npm test` (Vitest + Testing Library, 61 tests). See [PHASE_02.md](PHASE_02.md#testing) for the full list, results and 100k-entry performance figures.
+
+## Phase 03
+
+`npm test` now runs 246 tests (preprocessing unit, invariant, dictionary-compatibility and performance tests, plus Translator UI tests). Measured preprocessing speed and the browser checks are in [PHASE_03.md](PHASE_03.md#testing).

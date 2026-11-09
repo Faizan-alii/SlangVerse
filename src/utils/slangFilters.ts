@@ -1,12 +1,9 @@
 import type { TranslationSample } from "../types/slang";
+import { normalizeTokenValues } from "../preprocessing/core/textTokenizer";
 
-/** Normalises text so "No cap, that outfit is fire!" and "no cap that outfit is fire" compare equal. */
+/** Normalises text so "No cap, that outfit is fire!" and "no cap that outfit is fire" compare equal. Uses the shared Phase 03 tokenizer. */
 export function normalizePhrase(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s']/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizeTokenValues(text).join(" ");
 }
 
 /**
