@@ -16,6 +16,7 @@ SlangVerse explains internet slang in plain English: Gen-Z and Gen-Alpha words, 
 
 - **Slang dictionary** (Phase 02): 1,193 hand-written entries in 25 categories, 828 of them corroborated against Wiktionary. Search by word, meaning, abbreviation, spelling or synonym. Category, region and mature-language filters, sorting, pagination, and a detail page per term with multiple meanings, examples, usage notes, content warnings and sources.
 - **Text preprocessing engine** (Phase 03): turns raw input into normalised, tokenized, position-aware text (Unicode, case, whitespace, punctuation, contractions, emoji, exact original character ranges) ready for the upcoming DFA. The Translator page shows its real output. No slang recognition yet.
+- **DFA slang recognition** (Phase 04): a dictionary-driven deterministic finite automaton (multi-pattern trie with failure links) that reads the preprocessed tokens once and reports every slang expression with its dictionary entry ids, exact positions and a real transition trace. Try it in the DFA Lab and on the Translator page. It recognises expressions; it does not translate yet.
 - **Cinematic homepage** with scroll reveals (Phase 01 add-on).
 - Translator, DFA Lab and Quiz UIs (engines arrive in later phases).
 
@@ -54,6 +55,8 @@ The app runs at http://localhost:5173.
 | `npm run preview` | Serve the production build |
 | `npm test` | Run all tests (data, search, filters, UI, 100k-entry performance) |
 | `npm run validate:dictionary` | Dictionary report: counts, duplicates, invalid entries, by category |
+| `npm run report:dfa` | Real DFA statistics, validation, transition table and sample traces |
+| `npm run bench:dfa` | DFA benchmark on synthetic patterns (100 to 100,000) |
 | `npm run verify:dictionary` | Re-check terms against Wiktionary (network, ~5–8 min) |
 
 ## Project structure
@@ -66,6 +69,7 @@ src/
     animations/             Cinematic intro, intro state, ScrollReveal
     cards/                  SlangCard, ConceptCard
     preprocessing/          PreprocessingResult (Translator page panel)
+    dfa/                    DfaRecognition, DfaMatchList, DfaTraceTable
     dictionary/             DictionarySearch, CategoryFilter, DictionaryCard, DictionaryPagination
     common/                 Logo, Reveal (scroll animation)
     layout/                 RootLayout, Footer, PageHeader
@@ -75,6 +79,7 @@ src/
   data/
     slang/                  Dictionary: types, categories, validation schema, entries/*.json, verification.json
                             (plus Phase 01 samples for home, translator and quiz)
+  automata/dfa/             DFA engine (framework-free): trie, failure links, executor, validator, service
   preprocessing/            Text preprocessing engine (framework-free): scanner, tokenizer, positions, pipeline
   hooks/                    useDictionary, useDebouncedValue, useCopyToClipboard, useDocumentTitle
   pages/                    Home, Translator, Dictionary (+ detail), DfaLab, Quiz, About, NotFound
@@ -83,13 +88,13 @@ src/
   styles/index.css          Tailwind import + design tokens
   types/                    Shared TypeScript types
   utils/                    Pure helpers (filtering, input validation)
-scripts/                    validate-dictionary.ts, verify-dictionary.ts
+scripts/                    validate-dictionary.ts, verify-dictionary.ts, dfa-report.ts, dfa-benchmark.ts
 docs/                       Phase, architecture, design, animation, dictionary and testing docs
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
-## Current status: Phase 03 complete
+## Current status: Phase 04 complete
 
 | Area | Status |
 |---|---|
@@ -101,9 +106,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 | Quiz | Sample questions with answer reveal; **no scoring yet** |
 | Homepage motion | One-time cinematic intro that hands off into the real hero, plus scroll reveals ([docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md)) |
 | Text preprocessing | **Done**: tokens, normalised text and exact positions ([docs/PHASE_03.md](docs/PHASE_03.md)) |
-| DFA engine, regex matching, history | Not started (Phase 04+) |
+| DFA recognition | **Done**: 1,505 patterns → 2,057 states; recognises single and multi-word slang with a real trace ([docs/PHASE_04.md](docs/PHASE_04.md)) |
+| Regex matching, translation engine, graph visualisation, quiz, history | Not started (Phase 05+) |
 
-Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · [docs/PHASE_03.md](docs/PHASE_03.md) · [How preprocessing works](docs/TEXT_PREPROCESSING.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
+Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · [docs/PHASE_03.md](docs/PHASE_03.md) · [docs/PHASE_04.md](docs/PHASE_04.md) · [How the DFA works](docs/DFA_IMPLEMENTATION.md) · [How preprocessing works](docs/TEXT_PREPROCESSING.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
 
 ## Team
 

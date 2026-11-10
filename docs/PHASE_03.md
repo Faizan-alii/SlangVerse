@@ -188,3 +188,7 @@ Another run gave 0.05 / 0.36 / 3.11 / 23.79 ms, so treat these as order-of-magni
 ## Boundary
 
 Nothing from Phase 04+ exists: no DFA, states or transitions, no regex recognition, no slang detection, no translation, no AI. Phase 04 can consume `result.tokens` directly.
+
+## Update (Phase 04)
+
+The limitation above about emoji alternative spellings was handled in Phase 04: the DFA builder skips patterns with no tokens and lists them in its build report (`🤦`, `📸`, `🧵`). See [PHASE_04.md](PHASE_04.md#dictionary-integration).

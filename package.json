@@ -12,7 +12,9 @@
     "validate:dictionary": "node --experimental-strip-types --no-warnings scripts/validate-dictionary.ts",
     "verify:dictionary": "node --experimental-strip-types --no-warnings scripts/verify-dictionary.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "report:dfa": "node --experimental-strip-types --no-warnings scripts/dfa-report.ts",
+    "bench:dfa": "node --expose-gc --experimental-strip-types --no-warnings scripts/dfa-benchmark.ts"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

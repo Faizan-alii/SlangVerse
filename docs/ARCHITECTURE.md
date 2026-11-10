@@ -72,3 +72,10 @@ Keep `src/automata` free of React so it can be unit-tested on its own and explai
 - The dictionary normaliser (`services/slang/slangNormalizer.ts`) and the Phase 01 sample matcher (`utils/slangFilters.ts`) are now thin callers of the preprocessing tokenizer, so the project has one tokenizer. See [PHASE_03.md](PHASE_03.md).
 - The Translator page (`components/translator/TranslatorPanel.tsx`) calls `preprocessText` on submit and renders `components/preprocessing/PreprocessingResult.tsx` on the full page only.
 - Future DFA/regex code: build patterns from `normalizeDictionaryTerm`, feed it `preprocessText(input).tokens`, and use `tokenDetails` / `getTokenSpan` to highlight matches in the original text.
+
+## Phase 04 additions
+
+- **`src/automata/dfa/`** is the DFA engine (no React, no Vite-only code, explicit `.ts` import extensions so Node scripts can load it): `core/` (trie, failure links, transition function, builder, executor, match policy, validator), `utils/` (pattern extraction, state inspector), `services/slangDfaService.ts` (public API), `types.ts`.
+- It reads dictionary entries (`id`, `term`, `alternativeSpellings`, `abbreviations`) and the Phase 03 `PreprocessingResult`. It returns entry ids and positions, never definitions.
+- `services/slang/slangDictionary.ts` now holds `createDictionary` and the `Dictionary` type (Node-safe); `slangRepository.ts` keeps the Vite loaders and re-exports them.
+- UI: `components/dfa/` (DfaRecognition, DfaMatchList, DfaTraceTable), the DFA Lab page, and a lazy-loaded recognition panel on the Translator page. The Translator's compact home preview is unchanged. See [PHASE_04.md](PHASE_04.md).

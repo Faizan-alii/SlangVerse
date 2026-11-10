@@ -1,6 +1,20 @@
-import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render as rtlRender, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import type { ReactElement } from "react";
 import { TranslatorPanel } from "./TranslatorPanel";
+import { fixtureFiles } from "../../test/fixtures";
+
+// The DFA panel loads the dictionary; tests use a small fixture dictionary so assertions are exact.
+vi.mock("../../services/slang/slangRepository", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../services/slang/slangRepository")>();
+  // Built lazily (the imported fixture is not available while vi.mock is hoisted) and cached, so every call returns the same Dictionary.
+  let dictionary: ReturnType<typeof actual.createDictionary> | undefined;
+  return { ...actual, loadDictionary: () => Promise.resolve((dictionary ??= actual.createDictionary(fixtureFiles))) };
+});
+
+// Recognised-slang entries link to their dictionary page, so the panel needs a router.
+const render = (ui: ReactElement) => rtlRender(<MemoryRouter>{ui}</MemoryRouter>);
 
 const typeAndSubmit = (text: string) => {
   fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
@@ -63,5 +77,49 @@ describe("TranslatorPanel + preprocessing engine", () => {
     render(<TranslatorPanel variant="compact" />);
     typeAndSubmit("No cap");
     expect(screen.queryByRole("region", { name: "Text preprocessing" })).toBeNull();
+  });
+});
+
+describe("TranslatorPanel + DFA recognition panel", () => {
+  const panel = () => screen.findByRole("region", { name: "Slang recognised by the DFA" });
+
+  it("lists the slang the automaton recognised, from the real dictionary", async () => {
+    render(<TranslatorPanel variant="full" />);
+    typeAndSubmit("No cap, rizz!");
+    const region = await panel();
+    expect(await within(region).findByText("Match found")).toBeTruthy();
+    const list = within(region).getByRole("list", { name: "Recognized slang" });
+    expect(Array.from(list.querySelectorAll(":scope > li > div > p:first-child")).map((p) => p.textContent)).toEqual(["No cap", "rizz"]);
+    expect(within(list).getByRole("link", { name: "no cap" }).getAttribute("href")).toBe("/dictionary/no-cap");
+    expect(within(list).getByText("No lie; for real.")).toBeTruthy();
+    expect(within(region).getByText(/2 expressions recognised/)).toBeTruthy();
+  });
+
+  it("marks the recognised slang inside the user's own text", async () => {
+    render(<TranslatorPanel variant="full" />);
+    typeAndSubmit("Bro, NO CAP honestly");
+    const region = await panel();
+    await within(region).findByText("Match found");
+    expect(Array.from(region.querySelectorAll("mark")).map((m) => m.textContent)).toEqual(["NO CAP"]);
+  });
+
+  it("says so when nothing was recognised", async () => {
+    render(<TranslatorPanel variant="full" />);
+    typeAndSubmit("I am going to university.");
+    const region = await panel();
+    expect(await within(region).findByText("No match")).toBeTruthy();
+    expect(within(region).getByText("No dictionary expression was found in these tokens.")).toBeTruthy();
+  });
+
+  it("is not shown for empty input", () => {
+    render(<TranslatorPanel variant="full" />);
+    fireEvent.click(screen.getByRole("button", { name: /^Translate/ }));
+    expect(screen.queryByRole("region", { name: "Slang recognised by the DFA" })).toBeNull();
+  });
+
+  it("is not shown on the compact home preview", () => {
+    render(<TranslatorPanel variant="compact" />);
+    typeAndSubmit("No cap");
+    expect(screen.queryByRole("region", { name: "Slang recognised by the DFA" })).toBeNull();
   });
 });
