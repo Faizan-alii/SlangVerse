@@ -97,3 +97,7 @@ The first prints the report; the second also rewrites files one-entry-per-line. 
 ## How entries feed the DFA (Phase 04)
 
 The DFA is built from each entry's `term`, `alt` (alternative spellings) and `abbreviations`, normalised with the Phase 03 rules. Synonyms and `stands_for` are **not** patterns. An alternative spelling is the only way for a typed variant such as `nocap` or `riz` to be recognised, so list the forms people really type. Two entries that share a token sequence are both returned on a match (the DFA reports these as duplicate patterns), and an alt made only of emoji or symbols produces no pattern. Run `npm run report:dfa` to see the effect of changes.
+
+## How entries feed the Regex engine (Phase 05)
+
+The regex engine uses the same sources as the DFA: `term`, `alt` and `abbreviations`, normalised with the Phase 03 rules, and nothing else. Entries that normalise to the same expression share one regex and are all returned. Dictionary text is escaped, so it can never act as regex syntax. Run `npm run report:regex` to see the effect of changes.

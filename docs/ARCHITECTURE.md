@@ -32,6 +32,7 @@ Components never hold business rules. For example, `DictionaryPage` calls `filte
 | `/translator` | `pages/Translator/TranslatorPage` |
 | `/dictionary` | `pages/Dictionary/DictionaryPage` |
 | `/dfa-lab` | `pages/DfaLab/DfaLabPage` |
+| `/regex-lab` | `pages/RegexLab/RegexLabPage` |
 | `/quiz` | `pages/Quiz/QuizPage` |
 | `/about` | `pages/About/AboutPage` |
 | `*` | `pages/NotFound/NotFoundPage` |
@@ -79,3 +80,9 @@ Keep `src/automata` free of React so it can be unit-tested on its own and explai
 - It reads dictionary entries (`id`, `term`, `alternativeSpellings`, `abbreviations`) and the Phase 03 `PreprocessingResult`. It returns entry ids and positions, never definitions.
 - `services/slang/slangDictionary.ts` now holds `createDictionary` and the `Dictionary` type (Node-safe); `slangRepository.ts` keeps the Vite loaders and re-exports them.
 - UI: `components/dfa/` (DfaRecognition, DfaMatchList, DfaTraceTable), the DFA Lab page, and a lazy-loaded recognition panel on the Translator page. The Translator's compact home preview is unchanged. See [PHASE_04.md](PHASE_04.md).
+
+## Phase 05 additions
+
+- **`src/regex/`** is the regex engine (no React, explicit `.ts` import extensions): `core/` (escaper, extractor, generator, compiler, executor, position mapper, match collector, overlap resolver, validator), `services/` (registry build and cache, recognition), `utils/` (cache, statistics), `types.ts`. It imports only the Phase 03 preprocessing code, never `src/automata`; a test enforces that, in both directions.
+- It reads dictionary entries and the Phase 03 `PreprocessingResult` and returns entry ids and positions, plus the raw matches for Phase 06.
+- UI: `components/regex/`, the Regex Lab page, and a lazy panel on the Translator page beside the DFA panel. The two engines' results are shown separately. See [PHASE_05.md](PHASE_05.md).

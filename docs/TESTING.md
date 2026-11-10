@@ -62,3 +62,7 @@ An automated suite now exists: `npm test` (Vitest + Testing Library, 61 tests). 
 ## Phase 04
 
 `npm test` now runs 359 tests, including 103 DFA engine tests (differential tests against a brute-force oracle, real-dictionary recognition, validator corruption tests, scale tests) and 10 DFA UI tests. Measured performance and browser checks are in [PHASE_04.md](PHASE_04.md#testing).
+
+## Phase 05
+
+`npm test` now runs 513 tests (154 new): regex generation and escaping, boundaries, multi-word, overlap, positions, error handling, real-dictionary integration with a brute-force oracle and a cross-check against the DFA, scale tests, and 5 Regex Lab UI tests. Benchmarks and browser checks are in [PHASE_05.md](PHASE_05.md#testing).

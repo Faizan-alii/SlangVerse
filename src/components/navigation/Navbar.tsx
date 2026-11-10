@@ -73,7 +73,7 @@ export function Navbar() {
                 end={item.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "relative block rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
+                    "relative block rounded-full px-3 py-2 text-[15px] font-medium whitespace-nowrap transition-colors xl:px-4",
                     isActive ? "text-ink" : "text-muted hover:text-ink",
                   )
                 }

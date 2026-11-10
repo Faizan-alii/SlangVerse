@@ -9,6 +9,7 @@ export const navItems: NavItem[] = [
   { label: "Translator", to: "/translator" },
   { label: "Dictionary", to: "/dictionary" },
   { label: "DFA Lab", to: "/dfa-lab" },
+  { label: "Regex Lab", to: "/regex-lab" },
   { label: "Quiz", to: "/quiz" },
   { label: "About", to: "/about" },
 ];

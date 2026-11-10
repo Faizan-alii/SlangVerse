@@ -11,6 +11,7 @@ import { preprocessText, type PreprocessingResult as PreprocessingOutput } from 
 import { PreprocessingResult } from "../preprocessing/PreprocessingResult";
 // Loaded on demand: the DFA engine is only needed once someone submits text on the full Translator page.
 const DfaRecognition = lazy(() => import("../dfa/DfaRecognition").then((module) => ({ default: module.DfaRecognition })));
+const RegexRecognition = lazy(() => import("../regex/RegexRecognition").then((module) => ({ default: module.RegexRecognition })));
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { SlangEntry, TranslationSample } from "../../types/slang";
 import { cn } from "../../utils/cn";
@@ -164,7 +165,7 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
     </div>
   );
 
-  // The compact home preview is unchanged; the full Translator page adds the preprocessing and DFA recognition panels below.
+  // The compact home preview is unchanged; the full Translator page adds the preprocessing, DFA and Regex recognition panels below (two separate engines, not combined).
   if (!isFull) return grid;
   return (
     <div className="flex flex-col gap-4">
@@ -173,6 +174,11 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
       {preprocessing?.status === "SUCCESS" ? (
         <Suspense fallback={null}>
           <DfaRecognition preprocessing={preprocessing} />
+        </Suspense>
+      ) : null}
+      {preprocessing?.status === "SUCCESS" ? (
+        <Suspense fallback={null}>
+          <RegexRecognition preprocessing={preprocessing} />
         </Suspense>
       ) : null}
     </div>
