@@ -34,6 +34,7 @@ Components never hold business rules. For example, `DictionaryPage` calls `filte
 | `/dfa-lab` | `pages/DfaLab/DfaLabPage` |
 | `/regex-lab` | `pages/RegexLab/RegexLabPage` |
 | `/quiz` | `pages/Quiz/QuizPage` |
+| `/history` | `pages/History/HistoryPage` |
 | `/about` | `pages/About/AboutPage` |
 | `*` | `pages/NotFound/NotFoundPage` |
 
@@ -86,3 +87,19 @@ Keep `src/automata` free of React so it can be unit-tested on its own and explai
 - **`src/regex/`** is the regex engine (no React, explicit `.ts` import extensions): `core/` (escaper, extractor, generator, compiler, executor, position mapper, match collector, overlap resolver, validator), `services/` (registry build and cache, recognition), `utils/` (cache, statistics), `types.ts`. It imports only the Phase 03 preprocessing code, never `src/automata`; a test enforces that, in both directions.
 - It reads dictionary entries and the Phase 03 `PreprocessingResult` and returns entry ids and positions, plus the raw matches for Phase 06.
 - UI: `components/regex/`, the Regex Lab page, and a lazy panel on the Translator page beside the DFA panel. The two engines' results are shown separately. See [PHASE_05.md](PHASE_05.md).
+
+## Phase 06 additions
+
+- **`src/translation/`** is the integration layer (no React, explicit `.ts` import extensions): `core/` (recognition coordinator, match reconciler, overlap resolver, meaning resolver, sentence transformer, validator), `services/translationService.ts` (`createTranslator`), `utils/`, `types.ts`. It is the only code that imports both the DFA and the Regex engine; neither engine imports it, and a test enforces that.
+- The Translator page's result panel (`components/translator/LiveTranslation.tsx`, a lazy chunk) shows `TranslationResult`; the DFA and Regex panels stay below as separate results. See [PHASE_06.md](PHASE_06.md).
+
+## Phase 07 additions
+
+- **`src/automata/visualizer/`** (no React): explicit DFA models M = (Q, Σ, δ, q0, F) built from real dictionary expressions (the scanner model reads δ from the Phase 04 transition function), a validator, an execution engine, a pure playback reducer and a deterministic graph layout. It imports Phase 04 and Phase 03 code; neither imports it.
+- **`components/dfa-visualizer/`** draws those models as SVG with a transition table, simulator and explanations; `hooks/useDfaPlayback.ts` owns the single playback timer. The DFA Lab page (`pages/DfaLab`) hosts the visualizer above the unchanged Phase 04 whole-dictionary panel. See [PHASE_07.md](PHASE_07.md).
+
+## Phase 08 additions
+
+- **`src/quiz/`** (no React): the question bank built from the dictionary, its validator, Fisher–Yates session generation, scoring, a pure session reducer and `localStorage` persistence. **`src/history/`**: the observable search-history store. **`src/storage/safeStorage.ts`**: the failure-proof `localStorage` wrapper both use.
+- Hooks `useQuestionBank`, `useQuizSession` and `useSearchHistory` connect them to React; `components/quiz`, `components/history` and `components/ui/ConfirmDialog` draw them. Routes: `/quiz` (rewritten) and `/history` (new).
+- The quiz reads the dictionary; the Translator writes the history. Neither the DFA, the Regex engine nor the translation engine imports them. See [PHASE_08.md](PHASE_08.md).

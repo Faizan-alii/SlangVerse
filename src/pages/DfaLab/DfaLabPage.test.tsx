@@ -20,7 +20,7 @@ const renderLab = () =>
 
 /** Types a sentence and runs the DFA once the automaton has been built (the button is disabled until then). */
 async function runSentence(text: string) {
-  const box = await screen.findByRole("textbox");
+  const box = await screen.findByLabelText("Input sentence"); // the visualizer has its own input, labelled differently
   const button = screen.getByRole("button", { name: "Run DFA" }) as HTMLButtonElement;
   await vi.waitFor(() => expect(button.disabled).toBe(false));
   fireEvent.change(box, { target: { value: text } });
@@ -90,5 +90,23 @@ describe("DFA Lab", () => {
     fireEvent.click(chip);
     const result = await screen.findByRole("region", { name: "Result" });
     expect(value(result, "Tokens read")).toBe("5"); // "Main character energy, no cap." = main, character, energy, no, cap
+  });
+
+  it("is the Interactive DFA Visualizer page, with the visualizer above the full-dictionary automaton", async () => {
+    renderLab();
+    expect(screen.getByRole("heading", { level: 1, name: "Interactive DFA Visualizer" })).toBeTruthy();
+    expect(screen.getByText("Theory of Automata")).toBeTruthy();
+    expect(await screen.findByTestId("dfa-diagram")).toBeTruthy();
+    const full = screen.getByRole("heading", { name: "The full dictionary automaton" });
+    const visualizer = screen.getByRole("heading", { name: "Execution trace" });
+    expect(visualizer.compareDocumentPosition(full) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("only offers visualizer expressions that are in the dictionary", async () => {
+    renderLab();
+    await screen.findByTestId("dfa-diagram");
+    // The fixture dictionary has rizz, sus and no cap among the supported expressions.
+    expect(screen.getAllByRole("radio", { name: /^(rizz|sus|no cap)/ })).toHaveLength(3);
+    expect(screen.queryByRole("radio", { name: /^delulu/ })).toBeNull();
   });
 });

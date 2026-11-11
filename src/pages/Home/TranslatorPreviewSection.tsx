@@ -14,7 +14,7 @@ export function TranslatorPreviewSection() {
           id="preview-title"
           index="01 — Translator"
           title="Paste the slang. Get the sentence."
-          description="Drop in a message you didn't get and see it in plain English. This preview runs on sample phrases."
+          description="Drop in a message you didn't get and see it in plain English. This preview runs the real translation engine."
           action={
             <ButtonLink to="/translator" variant="outline" icon={<ArrowUpRight className="size-4" aria-hidden />}>
               Open full translator

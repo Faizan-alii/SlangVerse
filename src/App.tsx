@@ -9,6 +9,7 @@ const DictionaryPage = lazy(() => import("./pages/Dictionary/DictionaryPage"));
 const SlangDetailPage = lazy(() => import("./pages/Dictionary/SlangDetailPage"));
 const DfaLabPage = lazy(() => import("./pages/DfaLab/DfaLabPage"));
 const RegexLabPage = lazy(() => import("./pages/RegexLab/RegexLabPage"));
+const HistoryPage = lazy(() => import("./pages/History/HistoryPage"));
 const QuizPage = lazy(() => import("./pages/Quiz/QuizPage"));
 const AboutPage = lazy(() => import("./pages/About/AboutPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFound/NotFoundPage"));
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="dfa-lab" element={<DfaLabPage />} />
           <Route path="regex-lab" element={<RegexLabPage />} />
           <Route path="quiz" element={<QuizPage />} />
+          <Route path="history" element={<HistoryPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

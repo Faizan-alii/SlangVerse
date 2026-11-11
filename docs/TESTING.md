@@ -66,3 +66,15 @@ An automated suite now exists: `npm test` (Vitest + Testing Library, 61 tests). 
 ## Phase 05
 
 `npm test` now runs 513 tests (154 new): regex generation and escaping, boundaries, multi-word, overlap, positions, error handling, real-dictionary integration with a brute-force oracle and a cross-check against the DFA, scale tests, and 5 Regex Lab UI tests. Benchmarks and browser checks are in [PHASE_05.md](PHASE_05.md#testing).
+
+## Phase 06
+
+`npm test` now runs 651 tests (138 new): translation utilities, recognition coordinator and reconciliation, overlap and meaning resolution, transformation and validation, the brief's scenarios, partial and failed engines, real-dictionary integration over all 1,194 example sentences, and Translator UI tests. Benchmarks and browser checks are in [PHASE_06.md](PHASE_06.md#testing).
+
+## Phase 07
+
+`npm test` now runs 773 tests (122 new): DFA model validation with negative tests, execution and trace correctness, the playback reducer, diagram geometry (arrow tips, loops, no overlapping labels) and the visualizer UI with fake timers. Browser checks and limitations are in [PHASE_07.md](PHASE_07.md#testing).
+
+## Phase 08
+
+`npm test` now runs 922 tests (149 new): the question bank and its validator (including negative tests), session generation (exact counts, difficulty purity, no repeated question in 360 seeded sessions, unbiased shuffle), scoring, the session reducer, saving and restoring sessions, the search-history store, and the Quiz, History and Translator UI. Dataset numbers and browser checks are in [PHASE_08.md](PHASE_08.md#testing).

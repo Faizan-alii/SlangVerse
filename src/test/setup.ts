@@ -1,7 +1,13 @@
 import { afterEach } from "vitest";
 import { cleanup } from "@testing-library/react";
+import { setHistoryStoreForTests } from "../hooks/useSearchHistory";
 
-afterEach(() => cleanup());
+// Every test starts with empty browser storage and a fresh search-history store.
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+  setHistoryStoreForTests(null);
+});
 
 // jsdom lacks these browser APIs that Motion and the layout use.
 class MockIntersectionObserver {

@@ -11,6 +11,7 @@ export const navItems: NavItem[] = [
   { label: "DFA Lab", to: "/dfa-lab" },
   { label: "Regex Lab", to: "/regex-lab" },
   { label: "Quiz", to: "/quiz" },
+  { label: "History", to: "/history" },
   { label: "About", to: "/about" },
 ];
 
