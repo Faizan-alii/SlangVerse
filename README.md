@@ -1,8 +1,8 @@
 # SlangVerse
 
-**Decode the Internet Language.**
+**Decode the Slang. Explore the Verse.**
 
-SlangVerse explains internet slang in plain English: Gen-Z and Gen-Alpha words, chat abbreviations, gaming, meme, platform, crypto and developer terms, and regional slang from the UK, Australia, South Asia and the Philippines. It is a **Theory of Automata (TOA)** semester project: slang recognition will be built from deterministic finite automata (DFA) and regular expressions, and the app visualises those automata so the theory can be seen, not just read.
+SlangVerse explains internet slang in plain English: Gen-Z and Gen-Alpha words, chat abbreviations, gaming, meme, platform, crypto and developer terms, and regional slang from the UK, Australia, South Asia and the Philippines. It is a **Theory of Automata (TOA)** semester project: slang is recognised by a deterministic finite automaton (DFA) and by regular expressions, and the app visualises those automata so the theory can be seen, not just read. It is a client-only app: there is no backend, and everything runs in the browser.
 
 ## Objectives
 
@@ -17,7 +17,7 @@ SlangVerse explains internet slang in plain English: Gen-Z and Gen-Alpha words, 
 - **Slang dictionary** (Phase 02): 1,193 hand-written entries in 25 categories, 828 of them corroborated against Wiktionary. Search by word, meaning, abbreviation, spelling or synonym. Category, region and mature-language filters, sorting, pagination, and a detail page per term with multiple meanings, examples, usage notes, content warnings and sources.
 - **Text preprocessing engine** (Phase 03): turns raw input into normalised, tokenized, position-aware text (Unicode, case, whitespace, punctuation, contractions, emoji, exact original character ranges) ready for the upcoming DFA. The Translator page shows its real output. No slang recognition yet.
 - **DFA slang recognition** (Phase 04): a dictionary-driven deterministic finite automaton (multi-pattern trie with failure links) that reads the preprocessed tokens once and reports every slang expression with its dictionary entry ids, exact positions and a real transition trace. Try it in the DFA Lab and on the Translator page. It recognises expressions; it does not translate yet.
-- **Cinematic homepage** with scroll reveals (Phase 01 add-on).
+- **Cinematic homepage**: the original intro (about 3.4 s, plays on every load of Home; none on inner routes or with reduced motion) that hands off into the real hero, plus scroll reveals. See [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md).
 - **Regex slang recognition** (Phase 05): one escaped, Unicode-bounded regular expression per dictionary expression, compiled in groups and cached, run over the same tokens. It reports entry ids, exact positions and every raw match, independently of the DFA. Try it in the Regex Lab and on the Translator page. It recognises expressions; it does not translate yet.
 - **Translation engine** (Phase 06): runs the DFA and the Regex engine on the same preprocessed text, reconciles their matches (and records which engine found each), resolves overlaps, looks the meanings up in the dictionary and rewrites the sentence by position, keeping punctuation and spacing. It is dictionary-based: it cannot judge context, and its wording is only as short as the dictionary's meanings. Try it on the Translator page or the home-page preview.
 - **Interactive DFA Visualizer** (Phase 07): open **DFA Lab** in the navigation. Pick one of seven slang expressions and one of up to three automata (the real Phase 04 sentence scanner, or an educational exact-match DFA at token or letter level), read the diagram and its transition table, then type an input and Run, Step, Pause, Resume, Reset or Replay it. The current state, the arrow just taken and a full trace update at every step, and the page explains why the input is accepted or rejected, including the dead state. The diagram, table and simulator all read one DFA definition.
@@ -57,7 +57,7 @@ The app runs at http://localhost:5173.
 | `npm run typecheck` | Run the TypeScript checker |
 | `npm run build` | Typecheck, then build to `dist/` |
 | `npm run preview` | Serve the production build |
-| `npm test` | Run all tests (data, search, filters, UI, 100k-entry performance) |
+| `npm test` | Run all tests (data, engines, UI, end-to-end, 100k-entry performance) |
 | `npm run validate:dictionary` | Dictionary report: counts, duplicates, invalid entries, by category |
 | `npm run report:dfa` | Real DFA statistics, validation, transition table and sample traces |
 | `npm run bench:dfa` | DFA benchmark on synthetic patterns (100 to 100,000) |
@@ -76,7 +76,7 @@ src/
   animations/               Motion tokens (easing, durations) and shared variants
   components/
     animations/             Cinematic intro, intro state, ScrollReveal
-    cards/                  SlangCard, ConceptCard
+    cards/                  ConceptCard
     preprocessing/          PreprocessingResult (Translator page panel)
     dfa/                    DfaRecognition, DfaMatchList, DfaTraceTable
     regex/                  RegexRecognition, RegexMatchList, RegexRawMatchTable
@@ -102,6 +102,7 @@ src/
   translation/              Translation engine (framework-free): coordinator, reconciler, overlap resolver, meaning resolver, sentence transformer, validator
   preprocessing/            Text preprocessing engine (framework-free): scanner, tokenizer, positions, pipeline
   hooks/                    useDictionary, useDebouncedValue, useCopyToClipboard, useDocumentTitle
+  integration/              Phase 09 end-to-end and cross-phase data-integrity tests
   pages/                    Home, Translator, Dictionary (+ detail), DfaLab, RegexLab, Quiz, History, About, NotFound
   services/slang/           Normaliser, search index, filters, repository (data access)
   test/                     Test setup and fixtures
@@ -114,7 +115,7 @@ docs/                       Phase, architecture, design, animation, dictionary a
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
-## Current status: Phase 08 complete
+## Current status: Phase 09 complete
 
 | Area | Status |
 |---|---|
@@ -129,10 +130,34 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 | Regex recognition | **Done**: 1,501 distinct patterns, all compiled; every match has entry ids, exact positions and a raw-match list ([docs/PHASE_05.md](docs/PHASE_05.md)) |
 | Translation engine | **Done**: DFA + Regex results reconciled, dictionary meanings, position-aware rewrite ([docs/PHASE_06.md](docs/PHASE_06.md)) |
 | Quiz and search history | **Done**: 4,022-question bank, 10/20/30 questions by difficulty, scoring and review, persistent history ([docs/PHASE_08.md](docs/PHASE_08.md)) |
-| Final testing and documentation | Not started (Phase 09) |
+| Final QA, polish and documentation | **Done**: audit and fixes, end-to-end and data-integrity tests, 958 tests passing ([docs/PHASE_09.md](docs/PHASE_09.md), [docs/BUG_FIXES.md](docs/BUG_FIXES.md), [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md)) |
 
-Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · [docs/PHASE_03.md](docs/PHASE_03.md) · [docs/PHASE_04.md](docs/PHASE_04.md) · [docs/PHASE_05.md](docs/PHASE_05.md) · [docs/PHASE_06.md](docs/PHASE_06.md) · [docs/PHASE_07.md](docs/PHASE_07.md) · [docs/PHASE_08.md](docs/PHASE_08.md) · [How the quiz works](docs/QUIZ_SYSTEM.md) · [Search history](docs/SEARCH_HISTORY.md) · [How the DFA Visualizer works](docs/DFA_VISUALIZER.md) · [How the Translation engine works](docs/TRANSLATION_ENGINE.md) · [How the DFA works](docs/DFA_IMPLEMENTATION.md) · [How the Regex engine works](docs/REGEX_IMPLEMENTATION.md) · [How preprocessing works](docs/TEXT_PREPROCESSING.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
+Details: [docs/PHASE_01.md](docs/PHASE_01.md) · [docs/PHASE_02.md](docs/PHASE_02.md) · [docs/PHASE_03.md](docs/PHASE_03.md) · [docs/PHASE_04.md](docs/PHASE_04.md) · [docs/PHASE_05.md](docs/PHASE_05.md) · [docs/PHASE_06.md](docs/PHASE_06.md) · [docs/PHASE_07.md](docs/PHASE_07.md) · [docs/PHASE_08.md](docs/PHASE_08.md) · [docs/PHASE_09.md](docs/PHASE_09.md) · [Testing report](docs/TESTING_REPORT.md) · [Bug fixes](docs/BUG_FIXES.md) · [How the quiz works](docs/QUIZ_SYSTEM.md) · [Search history](docs/SEARCH_HISTORY.md) · [How the DFA Visualizer works](docs/DFA_VISUALIZER.md) · [How the Translation engine works](docs/TRANSLATION_ENGINE.md) · [How the DFA works](docs/DFA_IMPLEMENTATION.md) · [How the Regex engine works](docs/REGEX_IMPLEMENTATION.md) · [How preprocessing works](docs/TEXT_PREPROCESSING.md) · Data: [docs/DICTIONARY_DATA.md](docs/DICTIONARY_DATA.md) · [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) · Design: [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · Motion: [docs/ANIMATION_SYSTEM.md](docs/ANIMATION_SYSTEM.md) · Tests: [docs/TESTING.md](docs/TESTING.md)
+
+## Theory of Automata concepts used
+
+- **DFA**: the slang recogniser is a multi-pattern deterministic automaton (a trie with failure links, i.e. Aho-Corasick) over word tokens, with an explicit dead state. It reads the text once. The DFA Lab shows complete automata (every state has a transition for every symbol) and runs them step by step.
+- **Regular expressions**: one escaped, Unicode-bounded expression per dictionary entry, so whole words only. The regex engine and the DFA find the same occurrences; the Translator reconciles both and the tests check that they agree.
+- **State transitions**: transition tables and traces are real output of the engines, not illustrations.
+
+## Testing
+
+```bash
+npx tsc -b --noEmit
+npm test
+npm run build
+```
+
+Last full run (2026-11-11): TypeScript clean, 40 test files and 958 tests passing, production build succeeds. There is no linter configured. What was and was not tested is listed in [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md).
+
+## Known limitations
+
+- Translation is dictionary-based: it cannot judge context, and its wording is only as good as the dictionary meanings.
+- Four expressions share a spelling with another entry (auntie, fyp, op, sweaty); the translator prefers the entry whose own term it is.
+- No backend: quiz progress and search history live in the browser storage and are lost if site data is cleared.
+- Not tested in Firefox or Safari or on physical devices, and not with a screen reader.
+- No linter is configured.
 
 ## Team
 
-Team member placeholders are in `src/pages/About/AboutPage.tsx`.
+Team member names are not filled in; the About page shows a team section only when members are added to `SITE.team` in `src/data/siteContent.ts`.

@@ -14,7 +14,7 @@ interface Step {
 
 const steps: Step[] = [
   { title: "Enter your slang", body: "Paste a message, a caption or a single word you can't decode.", icon: Keyboard },
-  { title: "Let SlangVerse decode it", body: "Each word is read by an automaton that knows what slang looks like.", icon: ScanSearch },
+  { title: "Let SlangVerse decode it", body: "A finite automaton and a regex engine each scan your words and report every slang expression they find.", icon: ScanSearch },
   { title: "Understand the meaning", body: "Get plain English plus a breakdown of every term it spotted.", icon: BookOpenCheck },
 ];
 

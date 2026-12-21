@@ -5,14 +5,13 @@ import { ArrowRight, Eraser } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Chip } from "../ui/Chip";
 import { PreviewNotice } from "../ui/PreviewNotice";
-import { translationSamples, TRANSLATOR_MAX_CHARS } from "../../data/translatorSamples";
+import { translatorExamples, TRANSLATOR_MAX_CHARS } from "../../data/translatorSamples";
 import { preprocessText, type PreprocessingResult as PreprocessingOutput } from "../../preprocessing";
 import { PreprocessingResult } from "../preprocessing/PreprocessingResult";
 // Loaded on demand: the DFA engine is only needed once someone submits text on the full Translator page.
 const DfaRecognition = lazy(() => import("../dfa/DfaRecognition").then((module) => ({ default: module.DfaRecognition })));
 const LiveTranslation = lazy(() => import("./LiveTranslation").then((module) => ({ default: module.LiveTranslation })));
 const RegexRecognition = lazy(() => import("../regex/RegexRecognition").then((module) => ({ default: module.RegexRecognition })));
-import type { TranslationSample } from "../../types/slang";
 import { cn } from "../../utils/cn";
 import { fadeUp, fadeUpSmall, slideIn, stagger } from "../../animations/variants";
 
@@ -64,9 +63,9 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
     runPreview(text);
   }
 
-  function applyExample(sample: TranslationSample) {
-    setText(sample.input);
-    runPreview(sample.input);
+  function applyExample(example: string) {
+    setText(example);
+    runPreview(example);
   }
 
   function clear() {
@@ -113,14 +112,14 @@ export function TranslatorPanel({ variant = "full" }: TranslatorPanelProps) {
         />
 
         <div className="mt-5">
-          <p className="mb-2.5 text-sm text-muted">Try a sample</p>
+          <p className="mb-2.5 text-sm text-muted">Try an example</p>
           {/* Variants only play when a parent drives them (the home-page scroll reveal); elsewhere they're inert. */}
           <motion.div variants={stagger(0.06, 0.25)} className="flex flex-wrap gap-2">
-            {translationSamples.slice(0, isFull ? translationSamples.length : 3).map((sample) => (
-              <motion.span key={sample.id} variants={fadeUpSmall} className="inline-flex">
-              <Chip selected={result.kind === "live" && text === sample.input} onClick={() => applyExample(sample)}>
-                {sample.input.length > 26 ? `${sample.input.slice(0, 24)}…` : sample.input}
-              </Chip>
+            {translatorExamples.slice(0, isFull ? translatorExamples.length : 3).map((example) => (
+              <motion.span key={example} variants={fadeUpSmall} className="inline-flex">
+                <Chip selected={result.kind === "live" && text === example} onClick={() => applyExample(example)}>
+                  {example.length > 26 ? `${example.slice(0, 24)}…` : example}
+                </Chip>
               </motion.span>
             ))}
           </motion.div>

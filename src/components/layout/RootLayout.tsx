@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from "react";
+import { Component, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { useLocation, useOutlet } from "react-router";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Navbar } from "../navigation/Navbar";
@@ -23,10 +23,24 @@ export function RootLayout() {
   );
 }
 
+/** If the intro ever throws while rendering, drop it and show the page: an animation must never hide the website. */
+class IntroBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 function Shell() {
   const location = useLocation();
   const outlet = useOutlet();
-  const { played, phase } = useIntro();
+  const { played, phase, skip } = useIntro();
   // Skip the page fade on the very first page only. This must live on <motion.main>, NOT on
   // <AnimatePresence initial={false}>: that setting is inherited by every motion element in the page,
   // which made all scroll reveals start already "shown" on first load.
@@ -58,7 +72,9 @@ function Shell() {
         </motion.main>
       </AnimatePresence>
       <Footer />
-      <AnimatePresence>{played && phase !== "done" ? <CinematicIntro key="intro" /> : null}</AnimatePresence>
+      <IntroBoundary onError={skip}>
+        <AnimatePresence>{played && phase !== "done" ? <CinematicIntro key="intro" /> : null}</AnimatePresence>
+      </IntroBoundary>
     </>
   );
 }

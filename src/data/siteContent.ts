@@ -21,32 +21,49 @@ export interface ToaConcept {
   id: ToaConceptId;
   title: string;
   description: string;
-  /** Planned phase in which this concept becomes functional. */
-  plannedPhase: string;
+  /** The page where this concept can be tried. */
+  to: string;
+  linkLabel: string;
 }
 
+/** The three Theory of Automata ideas shown on the home page. Every one links to a working page. */
 export const toaConcepts: ToaConcept[] = [
   {
     id: "dfa",
     title: "DFA Recognition",
-    description: "Each slang term becomes a path of states. Reading a word character by character either lands on an accepting state, or it doesn't.",
-    plannedPhase: "Phase 02",
+    description:
+      "The dictionary is compiled into one deterministic finite automaton over word tokens. It reads a sentence one token at a time and enters an accepting state whenever a slang expression has just been read.",
+    to: "/dfa-lab",
+    linkLabel: "Open the DFA Lab",
   },
   {
     id: "regex",
     title: "Regex Pattern Matching",
-    description: "Regular expressions catch spelling variants like “sooo sus” or “nocap”, so you don't have to type the textbook form.",
-    plannedPhase: "Phase 03",
+    description:
+      "Every dictionary expression also becomes an escaped regular expression with Unicode word edges, so “bet” never matches “better”. It runs on its own, and the translator compares it with the DFA.",
+    to: "/regex-lab",
+    linkLabel: "Open the Regex Lab",
   },
   {
     id: "transitions",
     title: "State Transition Visualization",
-    description: "Watch the automaton move state by state as it reads your input, with every transition highlighted and logged.",
-    plannedPhase: "Phase 04",
+    description: "Pick an expression, see its automaton as a diagram and a transition table, then step through an input and watch every state change.",
+    to: "/dfa-lab",
+    linkLabel: "Try the visualizer",
   },
 ];
 
+export interface TeamMember {
+  name: string;
+  role: string;
+}
+
 export const SITE = {
   name: "SlangVerse",
-  tagline: "Decode the Internet Language.",
+  tagline: "Decode the Slang. Explore the Verse.",
+  /**
+   * Project team shown on the About page. Add { name, role } entries here; while the list is empty the section is
+   * not shown (no placeholder cards).
+   */
+  team: [] as TeamMember[],
 } as const;

@@ -6,7 +6,7 @@ export const RAW_ROWS_SHOWN = 200;
 
 /**
  * Every raw occurrence the regexes found, before overlap resolution, and whether the current policy kept it.
- * This is what Phase 06 will receive, so it is shown unfiltered.
+ * This is what the translation engine receives, so it is shown unfiltered.
  */
 export function RegexRawMatchTable({ execution }: { execution: RegexExecutionResult }) {
   if (execution.rawMatches.length === 0) return null;

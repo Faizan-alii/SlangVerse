@@ -1,9 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render as rtlRender, screen, within } from "@testing-library/react";
+import { configure, fireEvent, render as rtlRender, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import type { ReactElement } from "react";
 import { TranslatorPanel } from "./TranslatorPanel";
 import { fixtureFiles } from "../../test/fixtures";
+
+// The first async assertion builds the DFA and regex engines; on a busy machine (40 test files in parallel) that can
+// exceed Testing Library's 1 s default wait, which made this file flaky. The wait is longer, the assertions are unchanged.
+configure({ asyncUtilTimeout: 8000 });
 
 // The DFA panel loads the dictionary; tests use a small fixture dictionary so assertions are exact.
 vi.mock("../../services/slang/slangRepository", async (importOriginal) => {

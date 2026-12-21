@@ -153,7 +153,7 @@ export default function RegexLabPage() {
             <Button type="submit" variant="primary" className="mt-4 w-full" disabled={!engine} icon={<Play className="size-4" aria-hidden />}>
               Run Regex
             </Button>
-            <PreviewNotice className="mt-4">The sentence is cleaned and split into tokens first. The regexes run on those tokens, so punctuation never blocks a match. This lab does not translate; that is a later phase.</PreviewNotice>
+            <PreviewNotice className="mt-4">The sentence is cleaned and split into tokens first. The regexes run on those tokens, so punctuation never blocks a match. This lab only recognises; the Translator turns the matches into a translation.</PreviewNotice>
           </form>
 
           <section aria-labelledby="regex-status-title" aria-live="polite" className="rounded-panel border-2 border-ink bg-white p-5 sm:p-7">
@@ -205,7 +205,7 @@ export default function RegexLabPage() {
               Raw matches
             </h2>
           </div>
-          <p className="mt-1 text-sm text-muted">Every occurrence the regexes found, before the overlap policy hides any. The next phase receives these.</p>
+          <p className="mt-1 text-sm text-muted">Every occurrence the regexes found, before the overlap policy hides any. The Translator receives these and combines them with the DFA's results.</p>
           <div className="mt-4">
             {execution && execution.rawMatches.length > 0 ? (
               <RegexRawMatchTable execution={execution} />

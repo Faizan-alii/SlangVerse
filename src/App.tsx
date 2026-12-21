@@ -14,23 +14,30 @@ const QuizPage = lazy(() => import("./pages/Quiz/QuizPage"));
 const AboutPage = lazy(() => import("./pages/About/AboutPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFound/NotFoundPage"));
 
+/** Every route of the app. Separate from the router so tests can mount it in a MemoryRouter. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<RootLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="translator" element={<TranslatorPage />} />
+        <Route path="dictionary" element={<DictionaryPage />} />
+        <Route path="dictionary/:entryId" element={<SlangDetailPage />} />
+        <Route path="dfa-lab" element={<DfaLabPage />} />
+        <Route path="regex-lab" element={<RegexLabPage />} />
+        <Route path="quiz" element={<QuizPage />} />
+        <Route path="history" element={<HistoryPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="translator" element={<TranslatorPage />} />
-          <Route path="dictionary" element={<DictionaryPage />} />
-          <Route path="dictionary/:entryId" element={<SlangDetailPage />} />
-          <Route path="dfa-lab" element={<DfaLabPage />} />
-          <Route path="regex-lab" element={<RegexLabPage />} />
-          <Route path="quiz" element={<QuizPage />} />
-          <Route path="history" element={<HistoryPage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

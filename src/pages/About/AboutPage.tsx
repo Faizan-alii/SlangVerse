@@ -2,13 +2,14 @@ import { UserRound } from "lucide-react";
 import { PageHeader } from "../../components/layout/PageHeader";
 import { Reveal } from "../../components/common/Reveal";
 import { Badge } from "../../components/ui/Badge";
+import { SITE } from "../../data/siteContent";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 const concepts = [
-  { term: "Deterministic Finite Automaton", short: "DFA", body: "A 5-tuple (Q, Σ, δ, q0, F). For every state and symbol there is exactly one next state. Each slang term is recognised by a path ending in an accepting state." },
-  { term: "Regular Expressions", short: "Regex", body: "Compact patterns that describe regular languages, used to match spelling variants such as “sooo” or “no-cap”. Every regex has an equivalent finite automaton." },
-  { term: "Alphabet & Strings", short: "Σ, Σ*", body: "The input alphabet is lowercase letters, digits, space and apostrophe. A user's message is a string over Σ that the automaton reads left to right." },
-  { term: "Transition Function", short: "δ", body: "δ(q, a) gives the next state. The DFA Lab will visualise every transition taken while reading an input." },
+  { term: "Deterministic Finite Automaton", short: "DFA", body: "A 5-tuple (Q, Σ, δ, q0, F). For every state and symbol there is exactly one next state. SlangVerse builds one from the dictionary: a state for every prefix of a slang expression, over word tokens, with failure links so it can scan a whole sentence." },
+  { term: "Regular Expressions", short: "Regex", body: "Compact patterns that describe regular languages, and every regex has an equivalent finite automaton. SlangVerse generates one escaped regex per dictionary expression, bounded by Unicode word edges so “bet” never matches “better”." },
+  { term: "Alphabet & Strings", short: "Σ, Σ*", body: "For the recogniser, the alphabet is the set of word tokens in the dictionary plus ⊥, which stands for any other word. A message is a string of tokens that the automaton reads left to right. The DFA Lab also shows letter-level automata over the letters of one word." },
+  { term: "Transition Function", short: "δ", body: "δ(q, a) gives the next state. The DFA Lab shows δ as a table and as a diagram, and plays every transition taken while reading an input." },
 ];
 
 const stack = [
@@ -22,15 +23,17 @@ const stack = [
   { name: "SVG", role: "Automata diagrams" },
 ];
 
-const roadmap = [
-  { phase: "Phase 01", title: "Foundation & UI", status: "Current" },
-  { phase: "Phase 02", title: "DFA engine & simulator", status: "Planned" },
-  { phase: "Phase 03", title: "Regex variant matching", status: "Planned" },
-  { phase: "Phase 04", title: "Transition visualisation", status: "Planned" },
-  { phase: "Phase 05", title: "Quiz logic & history", status: "Planned" },
+const phases = [
+  { phase: "Phase 01", title: "Foundation & UI" },
+  { phase: "Phase 02", title: "Slang dictionary" },
+  { phase: "Phase 03", title: "Text preprocessing" },
+  { phase: "Phase 04", title: "DFA recognition" },
+  { phase: "Phase 05", title: "Regex recognition" },
+  { phase: "Phase 06", title: "Translation engine" },
+  { phase: "Phase 07", title: "Interactive DFA visualizer" },
+  { phase: "Phase 08", title: "Quiz & search history" },
+  { phase: "Phase 09", title: "Final testing & polish" },
 ];
-
-const team = ["Member 1", "Member 2", "Member 3"];
 
 export default function AboutPage() {
   useDocumentTitle("About");
@@ -89,41 +92,43 @@ export default function AboutPage() {
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="text-4xl font-bold sm:text-5xl">Roadmap</h2>
+            <h2 className="text-4xl font-bold sm:text-5xl">Project phases</h2>
             <ol className="mt-8 divide-y-2 divide-line rounded-card border-2 border-ink bg-white">
-              {roadmap.map((item) => (
+              {phases.map((item) => (
                 <li key={item.phase} className="flex items-center justify-between gap-3 px-5 py-4">
                   <div>
                     <p className="text-sm text-muted">{item.phase}</p>
                     <p className="font-display text-lg font-bold">{item.title}</p>
                   </div>
-                  <Badge tone={item.status === "Current" ? "mint" : "neutral"}>{item.status}</Badge>
+                  <Badge tone="mint">Complete</Badge>
                 </li>
               ))}
             </ol>
           </Reveal>
         </section>
 
-        <section aria-labelledby="team-title">
-          <Reveal>
-            <h2 id="team-title" className="text-4xl font-bold sm:text-5xl">
-              The team
-            </h2>
-          </Reveal>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-            {team.map((member, i) => (
-              <Reveal as="li" key={member} delay={i * 0.06} className="flex items-center gap-4 rounded-card border-2 border-ink bg-white p-5">
-                <span className="flex size-14 items-center justify-center rounded-full border-2 border-ink bg-lavender">
-                  <UserRound className="size-6" aria-hidden />
-                </span>
-                <div>
-                  <p className="font-display text-lg font-bold">[{member}]</p>
-                  <p className="text-sm text-muted">[Role]</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
+        {SITE.team.length > 0 ? (
+          <section aria-labelledby="team-title">
+            <Reveal>
+              <h2 id="team-title" className="text-4xl font-bold sm:text-5xl">
+                The team
+              </h2>
+            </Reveal>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {SITE.team.map((member, i) => (
+                <Reveal as="li" key={member.name} delay={i * 0.06} className="flex items-center gap-4 rounded-card border-2 border-ink bg-white p-5">
+                  <span className="flex size-14 items-center justify-center rounded-full border-2 border-ink bg-lavender">
+                    <UserRound className="size-6" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-bold">{member.name}</p>
+                    <p className="text-sm text-muted">{member.role}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </>
   );

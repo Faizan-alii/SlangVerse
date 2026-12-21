@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "SlangVerse — Decode the Internet Language. A Gen-Z slang translator built on Theory of Automata concepts.",
+  "description": "SlangVerse — Decode the Slang. Explore the Verse. A Gen-Z slang translator built on Theory of Automata concepts.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -91,10 +91,9 @@ function DictionaryBrowser({ dictionary }: { dictionary: Dictionary }) {
   // Push the debounced search text into the URL.
   useEffect(() => {
     if (debouncedInput !== (params.get("q") ?? "")) update({ q: debouncedInput.trim() ? debouncedInput : null });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedInput]);
 
-  const result = useMemo(() => queryDictionary(dictionary, query), [dictionary, params.toString()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const result = useMemo(() => queryDictionary(dictionary, query), [dictionary, params.toString()]);
   const hasText = query.text.trim().length > 0;
   const sorts = availableSorts(dictionary, hasText);
   const invalidHint = input.trim() && !normalizeText(input) ? "Searches need at least one letter or number." : undefined;
